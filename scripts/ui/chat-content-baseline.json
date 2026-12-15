@@ -1,0 +1,516 @@
+{
+  "light": {
+    "root": {
+      "fontFamily": "Geist, \"Space Grotesk\", -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+      "fontSize": "15.2px",
+      "fontWeight": "400",
+      "lineHeight": "27.36px",
+      "color": "rgb(43, 42, 36)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderColor": "rgb(43, 42, 36)",
+      "borderRadius": "0px",
+      "padding": "0px",
+      "margin": "0px",
+      "textAlign": "start",
+      "rect": {
+        "width": 712,
+        "height": 969.55
+      }
+    },
+    "h1": {
+      "fontFamily": "Geist, \"Space Grotesk\", -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+      "fontSize": "28px",
+      "fontWeight": "400",
+      "lineHeight": "36.4px",
+      "color": "rgb(43, 42, 36)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderColor": "rgb(43, 42, 36)",
+      "borderRadius": "0px",
+      "padding": "0px",
+      "margin": "25.6px 0px 8px",
+      "textAlign": "start",
+      "rect": {
+        "width": 712,
+        "height": 36.39
+      }
+    },
+    "h2": {
+      "fontFamily": "Geist, \"Space Grotesk\", -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+      "fontSize": "21.6px",
+      "fontWeight": "400",
+      "lineHeight": "28.08px",
+      "color": "rgb(43, 42, 36)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderColor": "rgb(43, 42, 36)",
+      "borderRadius": "0px",
+      "padding": "0px",
+      "margin": "25.6px 0px 8px",
+      "textAlign": "start",
+      "rect": {
+        "width": 712,
+        "height": 28.06
+      }
+    },
+    "p": {
+      "fontFamily": "Geist, \"Space Grotesk\", -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+      "fontSize": "15.2px",
+      "fontWeight": "400",
+      "lineHeight": "27.36px",
+      "color": "rgb(43, 42, 36)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderColor": "rgb(43, 42, 36)",
+      "borderRadius": "0px",
+      "padding": "0px",
+      "margin": "12px 0px",
+      "textAlign": "start",
+      "rect": {
+        "width": 712,
+        "height": 27.36
+      }
+    },
+    "inlineCode": {
+      "fontFamily": "\"Geist Mono\", \"JetBrains Mono\", ui-monospace, monospace",
+      "fontSize": "15.2px",
+      "fontWeight": "400",
+      "lineHeight": "27.36px",
+      "color": "rgb(43, 42, 36)",
+      "backgroundColor": "rgb(242, 240, 233)",
+      "borderColor": "rgb(43, 42, 36)",
+      "borderRadius": "6px",
+      "padding": "1.6px 4px",
+      "margin": "0px",
+      "textAlign": "start",
+      "rect": {
+        "width": 125,
+        "height": 22.19
+      }
+    },
+    "link": {
+      "fontFamily": "Geist, \"Space Grotesk\", -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+      "fontSize": "15.2px",
+      "fontWeight": "400",
+      "lineHeight": "27.36px",
+      "color": "rgb(79, 127, 106)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderColor": "rgb(79, 127, 106)",
+      "borderRadius": "0px",
+      "padding": "0px",
+      "margin": "0px",
+      "textAlign": "start",
+      "rect": {
+        "width": 60,
+        "height": 19
+      }
+    },
+    "blockquote": {
+      "fontFamily": "Geist, \"Space Grotesk\", -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+      "fontSize": "15.2px",
+      "fontWeight": "400",
+      "lineHeight": "27.36px",
+      "color": "rgb(93, 88, 77)",
+      "backgroundColor": "rgb(242, 240, 233)",
+      "borderColor": "rgb(93, 88, 77) rgb(93, 88, 77) rgb(93, 88, 77) rgb(79, 127, 106)",
+      "borderRadius": "0px 6px 6px 0px",
+      "padding": "6.4px 14.4px",
+      "margin": "16px 0px",
+      "textAlign": "start",
+      "rect": {
+        "width": 712,
+        "height": 64.14
+      }
+    },
+    "table": {
+      "fontFamily": "Geist, \"Space Grotesk\", -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+      "fontSize": "13.072px",
+      "fontWeight": "400",
+      "lineHeight": "19.608px",
+      "color": "rgb(43, 42, 36)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderColor": "rgba(43, 42, 36, 0.12)",
+      "borderRadius": "0px",
+      "padding": "0px",
+      "margin": "14.4px 0px",
+      "textAlign": "start",
+      "rect": {
+        "width": 710,
+        "height": 66.78
+      }
+    },
+    "th": {
+      "fontFamily": "Geist, \"Space Grotesk\", -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+      "fontSize": "13.072px",
+      "fontWeight": "600",
+      "lineHeight": "19.608px",
+      "color": "rgb(93, 88, 77)",
+      "backgroundColor": "rgb(227, 224, 215)",
+      "borderColor": "rgba(43, 42, 36, 0.12)",
+      "borderRadius": "0px",
+      "padding": "6.4px 10.4px",
+      "margin": "0px",
+      "textAlign": "left",
+      "rect": {
+        "width": 356.64,
+        "height": 33.39
+      }
+    },
+    "codeBlock": {
+      "fontFamily": "Geist, \"Space Grotesk\", -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+      "fontSize": "15.2px",
+      "fontWeight": "400",
+      "lineHeight": "27.36px",
+      "color": "rgb(43, 42, 36)",
+      "backgroundColor": "rgb(252, 251, 247)",
+      "borderColor": "rgba(43, 42, 36, 0.12)",
+      "borderRadius": "10px",
+      "padding": "0px",
+      "margin": "14.4px 0px",
+      "textAlign": "start",
+      "rect": {
+        "width": 712,
+        "height": 131.45
+      }
+    },
+    "codeHead": {
+      "fontFamily": "Geist, \"Space Grotesk\", -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+      "fontSize": "15.2px",
+      "fontWeight": "400",
+      "lineHeight": "27.36px",
+      "color": "rgb(43, 42, 36)",
+      "backgroundColor": "rgb(235, 233, 225)",
+      "borderColor": "rgb(43, 42, 36) rgb(43, 42, 36) rgba(43, 42, 36, 0.12)",
+      "borderRadius": "0px",
+      "padding": "5.6px 9.6px 5.6px 13.6px",
+      "margin": "0px",
+      "textAlign": "start",
+      "rect": {
+        "width": 710,
+        "height": 47.55
+      }
+    },
+    "codeBody": {
+      "fontFamily": "\"Geist Mono\", \"JetBrains Mono\", ui-monospace, monospace",
+      "fontSize": "15.2px",
+      "fontWeight": "400",
+      "lineHeight": "27.36px",
+      "color": "rgb(43, 42, 36)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderColor": "rgb(43, 42, 36)",
+      "borderRadius": "0px",
+      "padding": "13.6px 16px",
+      "margin": "0px",
+      "textAlign": "start",
+      "rect": {
+        "width": 710,
+        "height": 81.91
+      }
+    },
+    "katex": {
+      "fontFamily": "KaTeX_Main, math, \"Times New Roman\", serif",
+      "fontSize": "19.76px",
+      "fontWeight": "400",
+      "lineHeight": "23.712px",
+      "color": "rgb(43, 42, 36)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderColor": "rgb(43, 42, 36)",
+      "borderRadius": "0px",
+      "padding": "0px",
+      "margin": "0px 312px",
+      "textAlign": "start",
+      "rect": {
+        "width": 88,
+        "height": 23.72
+      }
+    },
+    "plot": {
+      "fontFamily": "Geist, \"Space Grotesk\", -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+      "fontSize": "15.2px",
+      "fontWeight": "400",
+      "lineHeight": "27.36px",
+      "color": "rgb(43, 42, 36)",
+      "backgroundColor": "rgb(252, 251, 247)",
+      "borderColor": "rgba(43, 42, 36, 0.12)",
+      "borderRadius": "10px",
+      "padding": "12px 13.6px 9.6px",
+      "margin": "16px 0px",
+      "textAlign": "start",
+      "rect": {
+        "width": 712,
+        "height": 78.94
+      }
+    },
+    "diagram": {
+      "fontFamily": "Geist, \"Space Grotesk\", -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+      "fontSize": "15.2px",
+      "fontWeight": "400",
+      "lineHeight": "27.36px",
+      "color": "rgb(43, 42, 36)",
+      "backgroundColor": "rgb(252, 251, 247)",
+      "borderColor": "rgba(43, 42, 36, 0.12)",
+      "borderRadius": "10px",
+      "padding": "12px 13.6px 8px",
+      "margin": "16px 0px",
+      "textAlign": "start",
+      "rect": {
+        "width": 712,
+        "height": 235.44
+      }
+    }
+  },
+  "dark": {
+    "root": {
+      "fontFamily": "Geist, \"Space Grotesk\", -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+      "fontSize": "15.2px",
+      "fontWeight": "400",
+      "lineHeight": "27.36px",
+      "color": "rgb(238, 242, 250)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderColor": "rgb(238, 242, 250)",
+      "borderRadius": "0px",
+      "padding": "0px",
+      "margin": "0px",
+      "textAlign": "start",
+      "rect": {
+        "width": 712,
+        "height": 969.55
+      }
+    },
+    "h1": {
+      "fontFamily": "Geist, \"Space Grotesk\", -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+      "fontSize": "28px",
+      "fontWeight": "400",
+      "lineHeight": "36.4px",
+      "color": "rgb(238, 242, 250)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderColor": "rgb(238, 242, 250)",
+      "borderRadius": "0px",
+      "padding": "0px",
+      "margin": "25.6px 0px 8px",
+      "textAlign": "start",
+      "rect": {
+        "width": 712,
+        "height": 36.39
+      }
+    },
+    "h2": {
+      "fontFamily": "Geist, \"Space Grotesk\", -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+      "fontSize": "21.6px",
+      "fontWeight": "400",
+      "lineHeight": "28.08px",
+      "color": "rgb(238, 242, 250)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderColor": "rgb(238, 242, 250)",
+      "borderRadius": "0px",
+      "padding": "0px",
+      "margin": "25.6px 0px 8px",
+      "textAlign": "start",
+      "rect": {
+        "width": 712,
+        "height": 28.06
+      }
+    },
+    "p": {
+      "fontFamily": "Geist, \"Space Grotesk\", -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+      "fontSize": "15.2px",
+      "fontWeight": "400",
+      "lineHeight": "27.36px",
+      "color": "rgb(238, 242, 250)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderColor": "rgb(238, 242, 250)",
+      "borderRadius": "0px",
+      "padding": "0px",
+      "margin": "12px 0px",
+      "textAlign": "start",
+      "rect": {
+        "width": 712,
+        "height": 27.36
+      }
+    },
+    "inlineCode": {
+      "fontFamily": "\"Geist Mono\", \"JetBrains Mono\", ui-monospace, monospace",
+      "fontSize": "15.2px",
+      "fontWeight": "400",
+      "lineHeight": "27.36px",
+      "color": "rgb(238, 242, 250)",
+      "backgroundColor": "rgb(16, 24, 38)",
+      "borderColor": "rgb(238, 242, 250)",
+      "borderRadius": "6px",
+      "padding": "1.6px 4px",
+      "margin": "0px",
+      "textAlign": "start",
+      "rect": {
+        "width": 125,
+        "height": 22.19
+      }
+    },
+    "link": {
+      "fontFamily": "Geist, \"Space Grotesk\", -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+      "fontSize": "15.2px",
+      "fontWeight": "400",
+      "lineHeight": "27.36px",
+      "color": "rgb(124, 151, 255)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderColor": "rgb(124, 151, 255)",
+      "borderRadius": "0px",
+      "padding": "0px",
+      "margin": "0px",
+      "textAlign": "start",
+      "rect": {
+        "width": 60,
+        "height": 19
+      }
+    },
+    "blockquote": {
+      "fontFamily": "Geist, \"Space Grotesk\", -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+      "fontSize": "15.2px",
+      "fontWeight": "400",
+      "lineHeight": "27.36px",
+      "color": "rgba(238, 242, 250, 0.86)",
+      "backgroundColor": "rgb(16, 24, 38)",
+      "borderColor": "rgba(238, 242, 250, 0.86) rgba(238, 242, 250, 0.86) rgba(238, 242, 250, 0.86) rgb(124, 151, 255)",
+      "borderRadius": "0px 6px 6px 0px",
+      "padding": "6.4px 14.4px",
+      "margin": "16px 0px",
+      "textAlign": "start",
+      "rect": {
+        "width": 712,
+        "height": 64.14
+      }
+    },
+    "table": {
+      "fontFamily": "Geist, \"Space Grotesk\", -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+      "fontSize": "13.072px",
+      "fontWeight": "400",
+      "lineHeight": "19.608px",
+      "color": "rgb(238, 242, 250)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderColor": "rgba(233, 237, 245, 0.11)",
+      "borderRadius": "0px",
+      "padding": "0px",
+      "margin": "14.4px 0px",
+      "textAlign": "start",
+      "rect": {
+        "width": 710,
+        "height": 66.78
+      }
+    },
+    "th": {
+      "fontFamily": "Geist, \"Space Grotesk\", -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+      "fontSize": "13.072px",
+      "fontWeight": "600",
+      "lineHeight": "19.608px",
+      "color": "rgba(238, 242, 250, 0.86)",
+      "backgroundColor": "rgb(17, 26, 42)",
+      "borderColor": "rgba(233, 237, 245, 0.11)",
+      "borderRadius": "0px",
+      "padding": "6.4px 10.4px",
+      "margin": "0px",
+      "textAlign": "left",
+      "rect": {
+        "width": 356.64,
+        "height": 33.39
+      }
+    },
+    "codeBlock": {
+      "fontFamily": "Geist, \"Space Grotesk\", -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+      "fontSize": "15.2px",
+      "fontWeight": "400",
+      "lineHeight": "27.36px",
+      "color": "rgb(238, 242, 250)",
+      "backgroundColor": "rgb(10, 16, 25)",
+      "borderColor": "rgba(233, 237, 245, 0.11)",
+      "borderRadius": "10px",
+      "padding": "0px",
+      "margin": "14.4px 0px",
+      "textAlign": "start",
+      "rect": {
+        "width": 712,
+        "height": 131.45
+      }
+    },
+    "codeHead": {
+      "fontFamily": "Geist, \"Space Grotesk\", -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+      "fontSize": "15.2px",
+      "fontWeight": "400",
+      "lineHeight": "27.36px",
+      "color": "rgb(238, 242, 250)",
+      "backgroundColor": "rgb(13, 20, 32)",
+      "borderColor": "rgb(238, 242, 250) rgb(238, 242, 250) rgba(233, 237, 245, 0.11)",
+      "borderRadius": "0px",
+      "padding": "5.6px 9.6px 5.6px 13.6px",
+      "margin": "0px",
+      "textAlign": "start",
+      "rect": {
+        "width": 710,
+        "height": 47.55
+      }
+    },
+    "codeBody": {
+      "fontFamily": "\"Geist Mono\", \"JetBrains Mono\", ui-monospace, monospace",
+      "fontSize": "15.2px",
+      "fontWeight": "400",
+      "lineHeight": "27.36px",
+      "color": "rgb(238, 242, 250)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderColor": "rgb(238, 242, 250)",
+      "borderRadius": "0px",
+      "padding": "13.6px 16px",
+      "margin": "0px",
+      "textAlign": "start",
+      "rect": {
+        "width": 710,
+        "height": 81.91
+      }
+    },
+    "katex": {
+      "fontFamily": "KaTeX_Main, math, \"Times New Roman\", serif",
+      "fontSize": "19.76px",
+      "fontWeight": "400",
+      "lineHeight": "23.712px",
+      "color": "rgb(238, 242, 250)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderColor": "rgb(238, 242, 250)",
+      "borderRadius": "0px",
+      "padding": "0px",
+      "margin": "0px 312px",
+      "textAlign": "start",
+      "rect": {
+        "width": 88,
+        "height": 23.72
+      }
+    },
+    "plot": {
+      "fontFamily": "Geist, \"Space Grotesk\", -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+      "fontSize": "15.2px",
+      "fontWeight": "400",
+      "lineHeight": "27.36px",
+      "color": "rgb(238, 242, 250)",
+      "backgroundColor": "rgb(10, 16, 25)",
+      "borderColor": "rgba(233, 237, 245, 0.11)",
+      "borderRadius": "10px",
+      "padding": "12px 13.6px 9.6px",
+      "margin": "16px 0px",
+      "textAlign": "start",
+      "rect": {
+        "width": 712,
+        "height": 78.94
+      }
+    },
+    "diagram": {
+      "fontFamily": "Geist, \"Space Grotesk\", -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+      "fontSize": "15.2px",
+      "fontWeight": "400",
+      "lineHeight": "27.36px",
+      "color": "rgb(238, 242, 250)",
+      "backgroundColor": "rgb(10, 16, 25)",
+      "borderColor": "rgba(233, 237, 245, 0.11)",
+      "borderRadius": "10px",
+      "padding": "12px 13.6px 8px",
+      "margin": "16px 0px",
+      "textAlign": "start",
+      "rect": {
+        "width": 712,
+        "height": 235.44
+      }
+    }
+  }
+}

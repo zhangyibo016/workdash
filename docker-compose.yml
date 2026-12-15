@@ -1,0 +1,182 @@
+# WorkDash — docker-compose (reference deployment)
+#
+# Copy .env.example to .env, fill in the values, then:
+#   docker compose up -d --build
+#
+# Layout:
+#   app (Next.js standalone, :3001) — the dashboard
+#   pipecat-voice (:3015)           — optional Qwen realtime ASR/TTS for chat voice
+#   libreoffice-converter (:8080)   — optional document text extraction (meeting attachments)
+#   db (Postgres 16)                — optional convenience database; point DATABASE_URL
+#                                     at your own Postgres instead if you prefer
+#
+# Put this file behind a reverse proxy with TLS. The app has NO built-in auth.
+
+services:
+  app:
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_HOST_HOME: ${NEXT_PUBLIC_HOST_HOME:-/home/user}
+        NEXT_PUBLIC_HOST_BRAIN_DIR: ${NEXT_PUBLIC_HOST_BRAIN_DIR:-brain}
+        NEXT_PUBLIC_HOST_EXCHANGE_DIR: ${NEXT_PUBLIC_HOST_EXCHANGE_DIR:-exchange}
+        NEXT_PUBLIC_OPENCODE_URL: ${NEXT_PUBLIC_OPENCODE_URL:-}
+        # Low-memory build knobs (empty = Next.js defaults).
+        NEXT_BUILD_CPUS: ${NEXT_BUILD_CPUS:-}
+        BUILD_NODE_OPTIONS: ${BUILD_NODE_OPTIONS:-}
+    container_name: workdash
+    # Match the host uid that owns the vault and the dws config dirs, so
+    # frontmatter write-back and dws token refresh are permitted, e.g.:
+    # user: '1000:1000'
+    ports:
+      - '127.0.0.1:3003:3001'
+    env_file:
+      - ./.env
+    environment:
+      - NODE_ENV=production
+      - TZ=${TZ:-Asia/Shanghai}
+      - PRISMA_CLIENT_ENGINE_TYPE=library
+      - VAULT_PATH=/vault
+      - EXCHANGE_PATH=/exchange
+      - DWS_PATH=/usr/local/bin/dws
+      - LIBREOFFICE_CONVERTER_URL=http://libreoffice-converter:8080
+      - VOICE_SERVICE_URL=http://pipecat-voice:3015
+      - OPENCODE_SERVER_AUTH_FILE=${OPENCODE_SERVER_AUTH_FILE:-}
+      # 校园中继开关：宿主 ~/proxy/agent.js（只绑 docker 网桥，token 鉴权）
+      - RELAY_AGENT_URL=${RELAY_AGENT_URL:-http://host.docker.internal:3130}
+      - RELAY_TOKEN_FILE=/run/relay-token
+    volumes:
+      # Your Markdown vault (read-write: write-back edits frontmatter).
+      # Defaults to an empty local folder, which boots an empty dashboard;
+      # point VAULT_HOST_PATH at your own notes to see real content.
+      - ${VAULT_HOST_PATH:-./data/vault}:/vault
+      - ${EXCHANGE_HOST_PATH:-./data/exchange}:/exchange
+      # dws CLI + its auth state, so DingTalk send/media work from the container.
+      # The app image runs as the `nextjs` user (HOME=/home/nextjs); dws reads
+      # its auth from $HOME/.dws and $HOME/.local/share/dws-cli.
+      # Defaults are inert placeholders so the stack boots without DingTalk;
+      # set the three DWS_* paths in .env to enable it.
+      - ${DWS_HOST_PATH:-./deploy/stub/dws}:/usr/local/bin/dws:ro
+      - ${DWS_CONFIG_HOST_PATH:-./data/dws-config}:/home/nextjs/.dws
+      - ${DWS_DATA_HOST_PATH:-./data/dws-data}:/home/nextjs/.local/share/dws-cli
+      - ${OPENCODE_SERVER_AUTH_FILE_HOST:-/dev/null}:/run/opencode-service.json:ro
+      - ${CONTROL_MODELS_HOST_PATH:-./data/control-models}:~/workdash/control-models:rw
+      - ${ENGLISH_CENTER_HOST_PATH:-./data/english-center}:/app/english-center:rw
+      # Runtime cache for downloaded DingTalk media.
+      - ./data/dingtalk-media:/data/dingtalk-media
+      # Yungu bridge collector snapshots consumed by the app.
+      - ${YUNGU_DATA_HOST_PATH:-./data/yungu-data}:/home/nextjs/yungu-data
+      # Yungu session + cookie so the MCP tools and in-app readers can auth.
+      - ${YUNGU_SESSION_HOST_PATH:-./data/yungu-session/.yungu}:/home/nextjs/.yungu
+      # Yungu mailbox password (IMAP body fetch + SMTP send), read-only.
+      - ${MAIL_PASSWORD_HOST_PATH:-./data/mail/yungu.password}:/run/secrets/yungu-mail:ro
+      # 校园中继开关的宿主 token（只读；镜像里不带凭据）
+      - ${RELAY_TOKEN_HOST_PATH:-./secrets/relay-agent.token}:/run/relay-token:ro
+    extra_hosts:
+      # Reach a host-side opencode server (`opencode serve`) from the container.
+      - 'host.docker.internal:host-gateway'
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+
+  pipecat-voice:
+    build: ./services/pipecat-voice
+    container_name: workdash-voice
+    ports:
+      - '127.0.0.1:3015:3015'
+    env_file:
+      - ./.env
+    environment:
+      - HOST=0.0.0.0
+      - TZ=${TZ:-Asia/Shanghai}
+      - PORT=3015
+    restart: unless-stopped
+
+  libreoffice-converter:
+    build: ./services/libreoffice-converter
+    container_name: workdash-libreoffice
+    ports:
+      - '127.0.0.1:8083:8080'
+    environment:
+      - TZ=${TZ:-Asia/Shanghai}
+      - PORT=8080
+      - DOWNLOAD_TIMEOUT_MS=60000
+      - CONVERT_TIMEOUT_MS=120000
+    restart: unless-stopped
+
+  # Web terminal: SSH keys are mounted read-only here, never in the app/browser.
+  terminal-gateway:
+    build: ./services/terminal-gateway
+    container_name: workdash-terminal-gateway
+    profiles: ['terminal']
+    ports:
+      - '127.0.0.1:3016:3016'
+    env_file:
+      - ./.env
+    environment:
+      - HOST=0.0.0.0
+      - TZ=${TZ:-Asia/Shanghai}
+      - PORT=3016
+      - DATABASE_URL=${DATABASE_URL:?set DATABASE_URL in .env}
+      - TERMINAL_LEASE_SECRET=${TERMINAL_LEASE_SECRET:-}
+      - TERMINAL_KEY_DIR=/run/terminal-keys
+    volumes:
+      - ${TERMINAL_KEYS_HOST_DIR:-./terminal-keys}:/run/terminal-keys:ro
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # ChatGPT / 需要真实浏览器环境的站点跑在这里：远程桌面 (Selkies) 暴露在
+  # 3000，workdash 的 /chatgpt 页面把它嵌进 iframe。桌面里可以开任意标签页。
+  # 只绑 127.0.0.1，不要暴露到局域网。
+  chatgpt-browser:
+    image: linuxserver/chromium:latest
+    container_name: workdash-chatgpt-browser
+    profiles: ['chatgpt']
+    ports:
+      - '127.0.0.1:3018:3000'
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=${TZ:-Asia/Shanghai}
+      - CHROME_CLI=about:blank
+      # workdash 通过 Caddy 同域名子路径反代到本容器（网关只转发已登录的
+      # 一个主机名，独立子域名走不通）。Selkies 会把所有路由挂到这个前缀下。
+      - SELKIES_SUBFOLDER=/chatgpt-desktop
+      # 这台机器没有 NVENC（软件 x264），2140x1672@60 会把 CPU 打满、画面发顿。
+      # 降到 30fps（允许 8-60，客户端可调）+ CRF 28，明显更流畅；编码器固定
+      # h264enc，省掉启动时对 NVENC/VA-API 的无效探测。
+      - SELKIES_FRAMERATE=30,8-60
+      - SELKIES_VIDEO_CRF=28,18-40
+      - SELKIES_ENCODER=h264enc
+      - SELKIES_RATE_CONTROL_MODE=crf
+    volumes:
+      - ${CHATGPT_PROFILE_HOST_DIR:-./chatgpt-profile}:/config
+      - ./services/chatgpt-browser/fix-nginx.sh:/custom-cont-init.d/fix-nginx.sh:ro
+    restart: unless-stopped
+    shm_size: '1gb'
+    security_opt:
+      - seccomp:unconfined
+
+  db:
+    image: postgres:16-alpine
+    container_name: workdash-db
+    # Only used when DATABASE_URL points at this service
+    # (postgresql://workdash:workdash@db:5432/workdash).
+    environment:
+      - POSTGRES_USER=${POSTGRES_USER:-workdash}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-workdash}
+      - POSTGRES_DB=${POSTGRES_DB:-workdash}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U ${POSTGRES_USER:-workdash}']
+      interval: 10s
+      timeout: 5s
+      retries: 6
+    restart: unless-stopped
+
+volumes:
+  db-data:

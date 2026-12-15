@@ -1,0 +1,10 @@
+[Unit]
+Description=Normalize WorkDash meeting/lesson taxonomy frontmatter, then sync GBrain
+
+[Service]
+Type=oneshot
+WorkingDirectory=/path/to/workdash
+Environment=VAULT_PATH=/home/user/workdash/vault
+# Adjust to the user that owns the vault and the gbrain config.
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/bin/sh -c 'node scripts/gbrain-taxonomy-backfill.mjs --apply && gbrain sync --source vault --no-pull'

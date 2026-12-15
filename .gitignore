@@ -1,0 +1,67 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+.pnp/
+.pnp.js
+
+# Build
+.next/
+out/
+build/
+
+
+# Serwist build artifacts
+public/sw.js
+public/sw.js.map
+public/swe-worker-*.js
+public/swe-worker-*.js.map
+
+# Environment
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env*.bak*
+
+# Debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Prisma
+
+# mTLS — private keys and certs; never commit
+.mtls-setup/
+
+# Scratch / diagnostic temp files
+.tmp_*
+
+# Python (pipecat-voice sidecar)
+__pycache__/
+*.py[cod]
+*.pyo
+.gstack/
+
+# Runtime data cache
+data/
+
+# Local backups / ad-hoc snapshots — never part of the shared repo
+*.bak
+*.bak-*
+.bak-*/
+
+# Per-host compose override (absolute host paths, uid, private sidecars).
+# Keep your own copy locally; it is intentionally not tracked.
+compose.override.yml
+

@@ -1,0 +1,10 @@
+{
+  "name": "wd-prisma-cli",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Prisma CLI only. Keeps `prisma migrate deploy` available in the runtime image without shipping the app's node_modules tree. Version must track @prisma/client in the root package.json.",
+  "dependencies": {
+    "prisma": "7.10.0"
+  },
+  "packageManager": "pnpm@10.33.0"
+}

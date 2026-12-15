@@ -1,0 +1,23 @@
+[Unit]
+Description=WorkDash DingTalk group monitor (watches chosen groups, auto-replies as you)
+# Optional: only start after the dws login state exists.
+# After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/path/to/workdash
+# The monitor reads the vault for config/state/audit and the models hub for the
+# model variable. Point these at your checkout's paths when running on the host:
+Environment=VAULT_PATH=/path/to/vault
+Environment=MODELS_DIR=/path/to/control-models
+Environment=DWS_PATH=%h/.local/bin/dws
+# Optional overrides:
+# Environment=MONITOR_RECONCILE_MS=15000
+# Environment=MONITOR_SEND_TIMEOUT_MS=30000
+# Environment=GBRAIN_MONITOR_SEARCH_URL=
+ExecStart=/usr/bin/node services/dingtalk-monitor/monitor.js
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=default.target

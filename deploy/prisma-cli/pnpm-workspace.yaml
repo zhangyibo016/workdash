@@ -1,0 +1,7 @@
+# 独立的最小 workspace：只为了让 prisma / @prisma/engines 的 install 脚本能跑
+# （下载 schema-engine，`prisma migrate deploy` 需要它）。
+# 这个文件的存在让 deploy/prisma-cli 成为它自己的 workspace root，
+# 不会被仓库根的 pnpm-workspace.yaml 影响。
+onlyBuiltDependencies:
+  - prisma
+  - "@prisma/engines"

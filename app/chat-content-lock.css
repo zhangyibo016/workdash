@@ -1,0 +1,96 @@
+/* ── /chat 消息内容渲染锁（冻结区）───────────────────────────────
+ *
+ * 产品约束：/chat 里「消息内容」的渲染逻辑与 UI 设计不能改变。
+ * 包括 Markdown 正文、标题、列表、表格、引用、行内代码、代码块、
+ * KaTeX 公式、```plot 图表、```diagram 示意图，以及它们使用的
+ * 字体、字号、行高、颜色、圆角、边框。
+ *
+ * 为什么单独一份文件：
+ * 后续全站会换字体、重做令牌、补全深空主题。这些改动都会通过
+ * CSS 变量和 html 字号向下渗透，稍不注意就会改变聊天内容的排版。
+ * 这里把 2026-12-12 当前生效的值固定在聊天内容作用域内，作为
+ * 一道显式的隔离层：全站怎么改，聊天内容都按这份快照渲染。
+ *
+ * 纪律：
+ * 1. 修改本文件 = 修改已冻结的聊天渲染，必须先取得产品确认。
+ * 2. 不要在这里加入新的视觉设计，只允许同步「已确认的聊天渲染变更」。
+ * 3. 全站不要改 html 根字号：聊天内容的 rem 字号依赖 16px 基准。
+ * 4. 守护脚本：node scripts/ui/chat-content-guard.mjs
+ *    它会在真实 /chat 页面注入固定样例，对比注入本文件前后的
+ *    像素与计算样式；任何差异都会失败。
+ */
+
+.app-shell[data-route='chat'] .markdown-prose {
+  /* 守护脚本用：确认这段锁确实命中了聊天内容作用域（不影响渲染） */
+  --chat-content-lock: 1;
+
+  /* 字体：当前聊天内容实际继承的字体栈 */
+  --font-sans:
+    'Geist', 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'PingFang SC',
+    'Microsoft YaHei', sans-serif;
+  --font-mono: 'Geist Mono', 'JetBrains Mono', ui-monospace, monospace;
+
+  /* 圆角：代码块 6px / 容器 10px */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+
+  /* 排版：与 globals.css .markdown-prose 保持一致 */
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: var(--text-primary);
+}
+
+/* ── 日式浅色快照 ───────────────────────────────────────────── */
+:root[data-v3theme='light'] .app-shell[data-route='chat'] .markdown-prose {
+  --text-primary: #2b2a24;
+  --text-secondary: #5d584d;
+  --text-tertiary: #837c6e;
+  --text-muted: #9a9284;
+
+  --accent: #4f7f6a;
+  --primary: #4f7f6a;
+
+  --bg-primary: #f6f4ee;
+  --bg-tertiary: #f2f0e9;
+  --bg-hover: rgba(43, 42, 36, 0.05);
+  --surface-container: #ebe9e1;
+  --surface-container-low: #f1efe8;
+  --surface-container-lowest: #fcfbf7;
+  --surface-container-high: #e3e0d7;
+
+  --border: rgba(43, 42, 36, 0.12);
+  --outline-variant: #d8d2c5;
+
+  --error: #ff3b30;
+  --error-strong: #d70015;
+  --on-error-container: #d70015;
+}
+
+/* ── 深空快照 ───────────────────────────────────────────────── */
+:root:not([data-v3theme='light'])
+  .app-shell[data-route='chat']
+  .markdown-prose {
+  --text-primary: #eef2fa;
+  --text-secondary: rgba(238, 242, 250, 0.86);
+  --text-tertiary: rgba(238, 242, 250, 0.7);
+  --text-muted: rgba(238, 242, 250, 0.54);
+
+  --accent: #7c97ff;
+  --primary: #7c97ff;
+
+  --bg-primary: #05070d;
+  --bg-tertiary: #101826;
+  --bg-hover: rgba(238, 242, 250, 0.08);
+  --surface-container: #0d1420;
+  --surface-container-low: #0a0f19;
+  --surface-container-lowest: #0a1019;
+  --surface-container-high: #111a2a;
+
+  --border: rgba(233, 237, 245, 0.11);
+  --outline-variant: rgba(238, 242, 250, 0.16);
+
+  --error: #ff3b30;
+  --error-strong: #d70015;
+  --on-error-container: #d70015;
+}

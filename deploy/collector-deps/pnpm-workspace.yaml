@@ -1,0 +1,4 @@
+# 独立的最小 workspace。这个文件让 deploy/collector-deps 成为它自己的 workspace root，
+# 不会被仓库根的 pnpm-workspace.yaml 接管（否则 pnpm 会往根目录装、动到根 lockfile）。
+# 里面四个包都是纯 JS，没有需要执行的 install 脚本，所以不配 onlyBuiltDependencies。
+packages: []

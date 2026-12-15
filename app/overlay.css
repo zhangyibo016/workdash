@@ -1,0 +1,31 @@
+/* 原生 <dialog> 浮层底座。
+ *
+ * Dialog / Drawer 用 showModal() 进入 top layer 后，仍然由内部的
+ * fixed 容器负责遮罩与面板定位；这里只把 <dialog> 自身的 UA 样式
+ * 清掉，避免多出一层白底、边框、padding 或默认 backdrop。
+ */
+
+dialog.overlay-dialog {
+  position: fixed;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  overflow: visible;
+}
+
+dialog.overlay-dialog::backdrop {
+  background: transparent;
+}
+
+/* 关闭状态必须完全隐藏，否则会留下一个全屏透明层挡住页面。 */
+dialog.overlay-dialog:not([open]) {
+  display: none;
+}

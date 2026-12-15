@@ -1,0 +1,37 @@
+# 构建上下文瘦身。这里每一条都同时决定「哪些文件变动会触发重建」：
+# 上下文里的临时产物 / 备份件 / 运行期数据，随便变一下就把 COPY . . 层刷脏，
+# 整次构建（webpack + 导出）从头再来一遍。
+node_modules
+**/node_modules
+.next
+.turbo
+.git
+.github
+backup*
+data/
+# systemd 单元模板不用进上下文；deploy/prisma-cli 必须要（Dockerfile 的 migrate-tool 层读它）
+deploy/systemd/
+docs/
+*.md
+*.log
+**/*.log
+.vscode
+.idea
+dist
+.cache
+playwright-report
+test-results
+coverage
+*.tgz
+# 备份件：内容一变就白刷一层（仓库里 *.bak-* 有十几个）
+**/*.bak*
+# 本机配置与 compose 覆盖文件：运行期从 bind mount / env_file 读，不是镜像内容
+.env
+.env.*
+compose.override.yml
+docker-compose.yml.bak*
+start.sh
+deploy.sh
+
+# ChatGPT 浏览器容器的持久化配置（运行时数据，不属于镜像）
+chatgpt-profile

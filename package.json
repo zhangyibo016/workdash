@@ -1,0 +1,97 @@
+{
+  "name": "workdash",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build --webpack",
+    "start": "next start",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "smoke:meetings": "node scripts/smoke-meeting-pipeline.mjs",
+    "gbrain:taxonomy": "node scripts/gbrain-taxonomy-backfill.mjs",
+    "gbrain:taxonomy:check": "node scripts/gbrain-taxonomy-backfill.mjs --check",
+    "test": "node --import ./scripts/register-alias-hooks.mjs --test lib/dashboard/dashboard.test.js lib/dashboard/modelResolve.test.js services/yungu-bridge/snapshotGuard.test.js services/yungu-bridge/scheduleDays.test.js lib/caldav/parse.test.js lib/caldav/payload.test.js lib/agentAuth.test.js lib/frontmatter.test.js lib/control/models.test.js lib/gbrainSync.test.js lib/agents/hermesRuntime.test.js lib/hermes/api.test.js lib/hermes/gatewayClient.test.js lib/hermes/chatReducer.test.js lib/hermes/chatMode.test.js lib/hermes/resumeTarget.test.js lib/hermes/filePreview.test.js lib/hermes/markdownLinks.test.js lib/hermes/attachments.test.js lib/hermes/transcriptSync.test.js lib/hermes/reconnect.test.js lib/hermes/panelState.test.js lib/hermes/sessionOrder.test.js lib/hermes/modelOptions.test.js lib/hermes/tierModels.test.js lib/hermes/speechText.test.js lib/hermes/transcriptDraft.test.js lib/hermes/voiceLease.test.js lib/hermes/voiceStream.test.js lib/hermes/voiceCapture.test.js lib/hermes/voicePlayback.test.js lib/hermes/voiceRecording.test.js lib/meetingPipeline/uploadHelpers.test.js lib/meetingPipeline/recover.test.js lib/meetingPipeline/asr.test.js lib/meetingPipeline/analysis.test.js lib/meetingPipeline/taxonomy.test.js lib/meetingPipeline/meetingSubject.test.js lib/meetingPipeline/noteStructure.test.js lib/meetingPipeline/entityUpdates.test.js lib/meetingPipeline/vaultContext.test.js lib/meetingPipeline/asrRecovery.test.js lib/meetingPipeline/llm.test.js lib/meetingPipeline/tasks.test.js lib/taskContext.test.js lib/cache/eviction.test.js lib/cache/localStore.test.js lib/cache/blobStore.test.js lib/cache/manager.test.js lib/cache/hermesCache.test.js lib/cache/dingTalkCache.test.js lib/recordingShareMatch.test.js lib/recordingShareMetadata.test.js lib/recordingShareSchedule.test.js lib/meetings/voiceprintParams.test.js lib/meetings/attendeeDetection.test.js lib/meetings/speakerLabels.test.js lib/meetings/currentSubject.test.js lib/meetings/recording.test.js lib/meetings/calendarContext.test.js lib/meetingPipeline/meetingCalendar.test.js lib/meetings/chatSchedule.test.js lib/dingtalk/calendarRules.test.js lib/dingtalk/calendarCli.test.js lib/mcp/dingtalkCalendarActions.test.js",
+    "test:terminal": "node --test 'services/terminal-gateway/test/*.test.mjs'",
+    "test:setup": "node --import ./scripts/register-alias-hooks.mjs --test lib/setup/setup.test.js lib/settings/persistence.test.js",
+    "test:share": "node --import ./scripts/register-alias-hooks.mjs --test lib/settings/registry.test.js lib/settings/resolve.test.js lib/gbrain/search.test.js lib/exchange.test.js lib/files/vaultSort.test.js lib/caldav/snapshot.test.js",
+    "ui:chat-guard": "node scripts/ui/chat-content-guard.mjs",
+    "ui:font-parity": "node scripts/ui/font-parity-check.mjs",
+    "ui:overlay": "node scripts/ui/overlay-check.mjs",
+    "ui:snapshot": "node scripts/ui/snapshot-routes.mjs"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1057.0",
+    "@aws-sdk/s3-request-presigner": "^3.1057.0",
+    "@milkdown/crepe": "^7.21.1",
+    "@milkdown/kit": "^7.21.1",
+    "@milkdown/react": "^7.21.1",
+    "@prisma/adapter-pg": "^7.8.0",
+    "@prisma/client": "^7.8.0",
+    "@serwist/next": "^9.5.11",
+    "@xterm/addon-fit": "0.11.0",
+    "@xterm/xterm": "6.0.0",
+    "chokidar": "^5.0.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "dotenv": "^17.4.2",
+    "function-plot": "^1.26.1",
+    "gray-matter": "^4.0.3",
+    "ical.js": "^2.2.1",
+    "idb": "^8.0.3",
+    "imapflow": "2.4.0",
+    "jsonrepair": "^3.14.1",
+    "katex": "0.16.47",
+    "lucide-react": "^1.17.0",
+    "mailparser": "3.9.38",
+    "next": "16.2.6",
+    "nodemailer": "10.1.0",
+    "p-queue": "^9.3.0",
+    "pdfjs-dist": "^6.2.108",
+    "pg": "^8.21.0",
+    "react": "19.2.6",
+    "react-dom": "19.2.6",
+    "react-markdown": "^10.1.0",
+    "recharts": "^3.8.1",
+    "rehype-katex": "^7.0.1",
+    "remark-gfm": "^4.0.1",
+    "remark-math": "^6.0.0",
+    "serwist": "^9.5.11",
+    "swr": "^2.4.1",
+    "tailwind-merge": "^3.6.0",
+    "tailwindcss": "^4.3.0",
+    "tsdav": "^2.3.1",
+    "undici": "8.11.2",
+    "web-push": "^3.6.7"
+  },
+  "devDependencies": {
+    "@eslint/compat": "^2.1.0",
+    "@playwright/test": "^1.62.1",
+    "@tailwindcss/postcss": "^4.3.0",
+    "eslint": "^10.4.1",
+    "eslint-config-next": "^16.2.6",
+    "espree": "^11.2.0",
+    "fake-indexeddb": "^6.2.5",
+    "js-yaml": "^5.4.2",
+    "postcss": "^8.5.15",
+    "prettier": "^3.8.3",
+    "prisma": "^7.8.0",
+    "sharp": "^0.34.5"
+  },
+  "pnpm": {
+    "peerDependencyRules": {
+      "allowedVersions": {
+        "eslint": "10"
+      }
+    },
+    "onlyBuiltDependencies": [
+      "prisma",
+      "@prisma/engines"
+    ]
+  },
+  "packageManager": "pnpm@10.33.0+sha512.10568bb4a6afb58c9eb3630da90cc9516417abebd3fabbe6739f0ae795728da1491e9db5a544c76ad8eb7570f5c4bb3d6c637b2cb41bfdcdb47fa823c8649319"
+}

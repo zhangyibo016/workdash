@@ -1,0 +1,872 @@
+// Prisma schema for WorkDash — defines all database models for the Obsidian vault index.
+
+datasource db {
+  provider = "postgresql"
+}
+
+generator client {
+  provider   = "prisma-client-js"
+  engineType = "library"
+}
+
+// ─── Notes: Index of all Markdown files in the vault ──────────────────────────
+model Note {
+  id              String    @id @default(cuid())
+  filepath        String    @unique
+  fileHash        String    @map("file_hash")
+  baseType        String    @map("base_type")
+  title           String
+  frontmatterJson Json      @map("frontmatter_json")
+  createdAt       DateTime  @default(now()) @map("created_at")
+  updatedAt       DateTime  @updatedAt @map("updated_at")
+  indexedAt       DateTime  @default(now()) @map("indexed_at")
+  fileModifiedAt  DateTime? @map("file_modified_at")
+  deletedAt       DateTime? @map("deleted_at")
+
+  task        Task?
+  project     Project?
+  idea        Idea?
+  meeting     Meeting?
+  knowledge   KnowledgeNote?
+  transaction Transaction?
+  syncState   SyncState?
+  suggestions EntitySuggestion[]
+  readLaterContent ReadLaterContent?
+
+  @@index([baseType])
+  @@index([deletedAt])
+  @@map("notes")
+}
+
+// ─── Tasks: Typed view for notes with base [[Tasks.base]] ────────────────────
+model Task {
+  id     String @id @default(cuid())
+  noteId String @unique @map("note_id")
+  note   Note   @relation(fields: [noteId], references: [id], onDelete: Cascade)
+
+  title        String
+  status       String    @default("Todo")
+  whenDate     DateTime? @map("when_date")
+  remindedFor  DateTime? @map("reminded_for")
+  priority     String    @default("Medium")
+  context      String?
+  project      String?
+  area         String?
+  domain       String?
+  courses      String[]  @default([])
+  people       String[]  @default([])
+  notesSummary String?   @map("notes_summary")
+  tags         String[]  @default([])
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  events TaskEvent[]
+
+  @@index([status])
+  @@index([whenDate])
+  @@index([priority])
+  @@index([project])
+  @@index([context])
+  @@index([area])
+  @@index([domain])
+  @@map("tasks")
+}
+
+// ─── Projects: Typed view for notes with base [[Projects.base]] ──────────────
+model Project {
+  id     String @id @default(cuid())
+  noteId String @unique @map("note_id")
+  note   Note   @relation(fields: [noteId], references: [id], onDelete: Cascade)
+
+  title        String
+  status       String    @default("Active")
+  targetDate   DateTime? @map("target_date")
+  area         String?
+  domain       String?
+  linkedTasks  String[]  @default([]) @map("linked_tasks")
+  people       String[]  @default([])
+  notesSummary String?   @map("notes_summary")
+  tags         String[]  @default([])
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@index([status])
+  @@index([area])
+  @@map("projects")
+}
+
+// ─── Ideas: Typed view for notes with base [[Ideas.base]] ────────────────────
+model Idea {
+  id     String @id @default(cuid())
+  noteId String @unique @map("note_id")
+  note   Note   @relation(fields: [noteId], references: [id], onDelete: Cascade)
+
+  title        String
+  status       String    @default("Captured")
+  domain       String?
+  context      String?
+  impact       String?
+  confidence   String?
+  effort       String?
+  project      String?
+  ideaCreated  DateTime? @map("idea_created")
+  reviewedAt   DateTime? @map("reviewed_at")
+  notesSummary String?   @map("notes_summary")
+  tags         String[]  @default([])
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@index([status])
+  @@index([domain])
+  @@index([context])
+  @@index([project])
+  @@map("ideas")
+}
+
+// ─── Meetings: Typed view for notes with base [[Meetings.base]] ──────────────
+model Meeting {
+  id     String @id @default(cuid())
+  noteId String @unique @map("note_id")
+  note   Note   @relation(fields: [noteId], references: [id], onDelete: Cascade)
+
+  title        String
+  meetingDate  DateTime? @map("meeting_date")
+  meetingType  String?   @map("meeting_type")
+  // Taxonomy written into the note frontmatter by the clean pass.
+  meetingKind  String?   @map("meeting_kind")
+  category     String?
+  attendees    String[]  @default([])
+  // True when the note's attendee list came from the pre-transcription
+  // confirmation card. The automatic linker must not merge inferred people
+  // back in; manual link actions may still add someone.
+  attendeesConfirmed Boolean @default(false) @map("attendees_confirmed")
+  project      String?
+  area         String?
+  actionItems  String[]  @default([]) @map("action_items")
+  decisions    String?
+  notesSummary String?   @map("notes_summary")
+  tags         String[]  @default([])
+  // Linker idempotency: when the meeting was last link-linted, and the hash of
+  // the note content + vault entity list seen at that time (skip if unchanged).
+  linkedAt     DateTime? @map("linked_at")
+  lintHash     String?   @map("lint_hash")
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@index([meetingDate])
+  @@index([meetingType])
+  @@map("meetings")
+}
+
+// ─── Transactions: Typed view for notes with base [[Transactions.base]] ───────
+model Transaction {
+  id     String @id @default(cuid())
+  noteId String @unique @map("note_id")
+  note   Note   @relation(fields: [noteId], references: [id], onDelete: Cascade)
+
+  title        String
+  amount       Float
+  date         DateTime?
+  type         String?
+  category     String
+  domain       String?
+  project      String?
+  area         String?
+  people       String[]  @default([])
+  notesSummary String?   @map("notes_summary")
+  tags         String[]  @default([])
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@index([date])
+  @@index([category])
+  @@index([type])
+  @@index([domain])
+  @@map("transactions")
+}
+
+// ─── Knowledge: Typed view for notes with base [[Knowledge.base]] ─────────────
+model KnowledgeNote {
+  id     String @id @default(cuid())
+  noteId String @unique @map("note_id")
+  note   Note   @relation(fields: [noteId], references: [id], onDelete: Cascade)
+
+  title           String
+  knowledgeType   String    @map("knowledge_type")
+  domain          String?
+  status          String?
+  readStatus      String?   @map("read_status")
+  readAt          DateTime? @map("read_at")
+  lastVerified    DateTime? @map("last_verified")
+  lastCompiled    DateTime? @map("last_compiled")
+  isPublic        String?   @map("is_public")
+  sources         String[]  @default([])
+  relatedAtoms    String[]  @default([]) @map("related_atoms")
+  relatedConcepts String[]  @default([]) @map("related_concepts")
+  openQuestions   String[]  @default([]) @map("open_questions")
+  tags            String[]  @default([])
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  readLaterAudios ReadLaterAudio[]
+
+  @@index([knowledgeType])
+  @@index([domain])
+  @@index([status])
+  @@index([readStatus])
+  @@index([lastVerified])
+  @@map("knowledge_notes")
+}
+
+// ─── ReadLaterContent: Derived DB cache of Read Later preview Markdown ───────
+// Disposable derived state — the vault file stays canonical. Freshness is
+// `sourceHash === notes.file_hash`; stale/missing rows are re-read from the
+// vault on demand and upserted.
+model ReadLaterContent {
+  id     String @id @default(cuid())
+  noteId String @unique @map("note_id")
+  note   Note   @relation(fields: [noteId], references: [id], onDelete: Cascade)
+
+  knowledgeType String @map("knowledge_type")
+  sourceHash    String @map("source_hash")
+  contentHash   String @map("content_hash")
+  bodyMarkdown  String @map("body_markdown") @db.Text
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@index([knowledgeType])
+  @@map("read_later_contents")
+}
+
+// ─── ReadLaterAudio: Generated read-aloud audio for unread Read Later items ──
+// One row per (item, speech-text generation). Rows/files are deleted when the
+// item is marked read or skipped.
+model ReadLaterAudio {
+  id              String        @id @default(cuid())
+  knowledgeNoteId String        @map("knowledge_note_id")
+  knowledgeNote   KnowledgeNote @relation(fields: [knowledgeNoteId], references: [id], onDelete: Cascade)
+
+  speechHash String @map("speech_hash")
+  voice      String
+  model      String
+  // Cleaned speakable text the speechHash/chunks were computed from. Computed
+  // once at enqueue (cheap-tier LLM) so the worker synthesizes this exact text;
+  // null on legacy rows (worker re-derives raw speech text for those).
+  speechText String? @map("speech_text")
+  // queued | processing | ready | failed
+  status     String @default("queued")
+  chunkCount Int    @default(0) @map("chunk_count")
+  chunksDone Int    @default(0) @map("chunks_done")
+  storageKey String? @map("storage_key")
+  mimeType   String? @map("mime_type")
+  bytes      Int?
+  durationMs Int?    @map("duration_ms")
+  error      String?
+
+  requestedAt    DateTime  @default(now()) @map("requested_at")
+  startedAt      DateTime? @map("started_at")
+  readyAt        DateTime? @map("ready_at")
+  lastAccessedAt DateTime  @default(now()) @map("last_accessed_at")
+  createdAt      DateTime  @default(now()) @map("created_at")
+  updatedAt      DateTime  @updatedAt @map("updated_at")
+
+  @@unique([knowledgeNoteId, speechHash])
+  @@index([status, requestedAt])
+  @@map("read_later_audio")
+}
+
+// ─── MeetingJob: Audio-to-note processing jobs ───────────────────────────────
+model MeetingJob {
+  id         String    @id @default(cuid())
+  audioName  String    @map("audio_name")
+  audioSize  Int       @map("audio_size")
+  audioKey   String?   @map("audio_key")
+  // Ordered list of uploaded audio files for multi-part meetings.
+  audioFiles Json?     @map("audio_files")
+  // Supplementary documents attached to the meeting (resumes, decks, etc.).
+  supplementaryFiles Json? @map("supplementary_files")
+  status     String    @default("queued")
+  step       String?
+  asrTaskId  String?   @map("asr_task_id")
+  // Per-file ASR task IDs for multi-part audio jobs.
+  asrTaskIds Json?     @map("asr_task_ids")
+  asrChars   Int?      @map("asr_chars")
+  // Serialized pass-1 output ({metadata, cleanedTranscript, sourceName}) kept
+  // after the clean pass so a retry (container restart mid-job, user requeue)
+  // skips ASR + cleaning entirely.
+  pass1Json  String?   @map("pass1_json") @db.Text
+  // Raw ASR transcript retained for provenance and future clean-pass experiments.
+  rawTranscript String? @map("raw_transcript") @db.Text
+  // Diarization + people-linked voiceprint extraction result (no raw vectors).
+  voiceprintJson String? @map("voiceprint_json") @db.Text
+  // Authoritative whole-transcript analysis (meeting_analysis_v1), persisted
+  // after validation; downstream summaries/tasks/entity updates derive from it.
+  analysisJson String? @map("analysis_json") @db.Text
+  // Optional organizer-supplied participant / group hints (e.g. "Alex, leadership team").
+  participantsText String? @map("participants_text") @db.Text
+  // User-confirmed attendees from the meeting prefill card. When
+  // attendeesConfirmed is true, the pipeline treats this list as authoritative
+  // instead of re-inferring attendees from the transcript.
+  attendeesConfirmed Boolean @default(false) @map("attendees_confirmed")
+  confirmedAttendees Json?  @map("confirmed_attendees")
+  outputPath String?   @map("output_path")
+  error      String?
+  // Raw opencode formatter output captured when parsing fails, for debugging.
+  opencodeRawOutput String? @map("opencode_raw_output") @db.Text
+  // opencode session backing the format/linker stage (inspectable in opencode web).
+  opencodeSessionId String? @map("opencode_session_id")
+  opencodeShareUrl  String? @map("opencode_share_url")
+  // Client-generated idempotency key for the autochunking upload session.
+  uploadSubmissionId String? @unique @map("upload_submission_id")
+  // Course subject selected at upload time for course-mode note routing.
+  subject String? @map("subject")
+  // Original recording time supplied by the client.
+  recordedAt DateTime? @map("recorded_at")
+  // Calendar event matched to the recording (DingTalk event or chat
+  // announcement). `topicHint` is the user-edited title, which outranks both
+  // the event title and the model-extracted topic.
+  topicHint        String? @map("topic_hint")
+  calendarEventId  String? @map("calendar_event_id")
+  calendarEventJson Json?  @map("calendar_event_json")
+  startedAt  DateTime? @map("started_at")
+  finishedAt DateTime? @map("finished_at")
+  createdAt  DateTime  @default(now()) @map("created_at")
+  updatedAt  DateTime  @updatedAt @map("updated_at")
+
+  uploads MeetingUpload[]
+
+  @@index([status])
+  @@map("meeting_jobs")
+}
+
+model MeetingEntityEffect {
+  id             String   @id @default(cuid())
+  // sha256(analysis_id + entity_update_id) — THE identity of one applied effect.
+  effectId       String   @unique @map("effect_id")
+  jobId          String   @map("job_id")
+  analysisId     String   @map("analysis_id")
+  entityUpdateId String   @map("entity_update_id")
+  entityFilepath String   @map("entity_filepath")
+  // Meeting-scoped normalized-fact hash — secondary duplicate defense only.
+  factHash       String   @map("fact_hash")
+  // log (auto-appended) | profile (went through the review inbox)
+  kind           String
+  payload        Json?
+  appliedAt      DateTime @default(now()) @map("applied_at")
+
+  @@index([jobId])
+  @@index([jobId, entityFilepath, factHash])
+  @@map("meeting_entity_effects")
+}
+
+// ─── MeetingUpload: Per-file upload lifecycle for autochunked submissions ────
+// Child of MeetingJob. One row per file (audio or supplementary) in a chunked
+// upload session. Carries S3 multipart state so a crash mid-upload can be
+// recovered or aborted. After /complete, job.audioFiles/supplementaryFiles are
+// materialized from these rows for the existing ASR pipeline.
+model MeetingUpload {
+  id                 String   @id @default(cuid())
+  jobId              String   @map("job_id")
+  job                MeetingJob @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  kind               String   @default("audio") // audio | supplementary
+  fileIndex          Int      @map("file_index")
+  originalName       String   @map("original_name")
+  contentType        String   @map("content_type")
+  expectedSize       Int      @map("expected_size")
+  s3Key              String?  @map("s3_key")
+  // S3 multipart upload ID (null for single-PUT uploads ≤ chunkSize).
+  multipartUploadId  String?  @map("multipart_upload_id")
+  mode               String   @default("single") // single | multipart
+  status             String   @default("pending") // pending|uploading|completing|uploaded|aborted|failed
+  // Mirrored part metadata for observability; S3 ListParts is authoritative at completion.
+  parts              Json?
+  retryCount         Int      @default(0) @map("retry_count")
+  lastActivityAt     DateTime @default(now()) @map("last_activity_at")
+  createdAt          DateTime @default(now()) @map("created_at")
+  updatedAt          DateTime @updatedAt @map("updated_at")
+
+  @@unique([jobId, kind, fileIndex])
+  @@index([status])
+  @@index([lastActivityAt])
+  @@map("meeting_uploads")
+}
+
+// ─── TaskEvent: Audit log for task field changes ─────────────────────────────
+model TaskEvent {
+  id     String @id @default(cuid())
+  taskId String @map("task_id")
+  task   Task   @relation(fields: [taskId], references: [id], onDelete: Cascade)
+
+  eventType String   @map("event_type")
+  field     String?
+  oldValue  String?  @map("old_value")
+  newValue  String?  @map("new_value")
+  source    String
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([taskId])
+  @@index([createdAt])
+  @@map("task_events")
+}
+
+// ─── SyncState: Per-note sync tracking for loop prevention ───────────────────
+model SyncState {
+  id     String @id @default(cuid())
+  noteId String @unique @map("note_id")
+  note   Note   @relation(fields: [noteId], references: [id], onDelete: Cascade)
+
+  lastSeenHash    String   @map("last_seen_hash")
+  lastWrittenHash String?  @map("last_written_hash")
+  syncStatus      String   @default("clean") @map("sync_status")
+  lastError       String?  @map("last_error")
+  updatedAt       DateTime @updatedAt @map("updated_at")
+
+  @@map("sync_state")
+}
+
+// ─── Habits: User-defined habits to track ────────────────────────────────────
+model Habit {
+  id          String   @id @default(cuid())
+  name        String
+  description String?
+  category    String   @default("General")
+  color       String   @default("#0053dc")
+  archived    Boolean  @default(false)
+  frequency   String   @default("daily")
+  targetCount Int      @default(1) @map("target_count")
+  everyNDays  Int      @default(2) @map("every_n_days")
+  daysOfWeek  String[] @default([]) @map("days_of_week")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  entries HabitEntry[]
+
+  @@index([archived])
+  @@index([category])
+  @@index([frequency])
+  @@map("habits")
+}
+
+// ─── HabitEntry: Daily completion record for a habit ─────────────────────────
+model HabitEntry {
+  id      String @id @default(cuid())
+  habitId String @map("habit_id")
+  habit   Habit  @relation(fields: [habitId], references: [id], onDelete: Cascade)
+
+  date      DateTime @db.Date
+  completed Boolean  @default(false)
+  note      String?
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@unique([habitId, date])
+  @@index([habitId])
+  @@index([date])
+  @@map("habit_entries")
+}
+
+// ─── WeightEntry: Daily weight record ────────────────────────────────────────
+model WeightEntry {
+  id        String   @id @default(cuid())
+  date      DateTime @unique @db.Date
+  weight    Float
+  unit      String   @default("kg")
+  note      String?
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@index([date])
+  @@map("weight_entries")
+}
+
+// ─── PushSubscription: Web Push notification subscriptions ───────────────────
+model PushSubscription {
+  id        String   @id @default(cuid())
+  endpoint  String   @unique
+  keys      Json
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("push_subscriptions")
+}
+
+// ─── CalDavSource: Discovered CalDAV calendar collections (read-only cache) ───
+model CalDavSource {
+  id            String    @id @default(cuid())
+  url           String    @unique
+  displayName   String?   @map("display_name")
+  enabled       Boolean   @default(true)
+  ctag          String?
+  syncToken     String?   @map("sync_token")
+  lastSyncAt    DateTime? @map("last_sync_at")
+  lastSyncError String?   @map("last_sync_error") @db.Text
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+
+  objects CalDavObject[]
+
+  @@map("caldav_sources")
+}
+
+// ─── CalDavObject: Cached calendar object resources (raw ICS + ETag) ─────────
+model CalDavObject {
+  id          String    @id @default(cuid())
+  sourceId    String    @map("source_id")
+  source      CalDavSource @relation(fields: [sourceId], references: [id], onDelete: Cascade)
+  href        String
+  etag        String?
+  uid         String?
+  summary     String?
+  description String?   @db.Text
+  location    String?
+  startAt     DateTime? @map("start_at")
+  endAt       DateTime? @map("end_at")
+  allDay      Boolean   @default(false) @map("all_day")
+  status      String?
+  rawIcal     String    @map("raw_ical") @db.Text
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+
+  @@unique([sourceId, href])
+  @@index([startAt])
+  @@index([uid])
+  @@map("caldav_objects")
+}
+
+// ─── CalDavSyncState: Account-level sync status for UI / workers ─────────────
+model CalDavSyncState {
+  id            String    @id @default(cuid())
+  key           String    @unique
+  lastSyncAt    DateTime? @map("last_sync_at")
+  lastSyncError String?   @map("last_sync_error") @db.Text
+  lastStatus    String    @default("idle") @map("last_status")
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+
+  @@map("caldav_sync_state")
+}
+
+// ─── LocalCalendarEvent: Agent-created events stored locally (CalDAV is read-only) ──
+model LocalCalendarEvent {
+  id          String   @id @default(cuid())
+  uid         String   @unique
+  summary     String
+  description String?  @db.Text
+  location    String?
+  startAt     DateTime @map("start_at")
+  endAt       DateTime @map("end_at")
+  allDay      Boolean  @default(false) @map("all_day")
+  sequence    Int      @default(0)
+  origin      String   @default("agent")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@index([startAt])
+  @@map("local_calendar_events")
+}
+
+// ─── EntitySuggestion: Link-review inbox for unresolved/fuzzy entity mentions ─
+// Populated by the meeting-linker worker (opencode agent proposes, code applies
+// exact matches via write-back and queues the rest here for human review).
+model EntitySuggestion {
+  id                   String    @id @default(cuid())
+  noteId               String?   @map("note_id")
+  note                 Note?     @relation(fields: [noteId], references: [id], onDelete: SetNull)
+  filepath             String
+  mention              String
+  suggestedType        String    @map("suggested_type")
+  evidence             String?
+  suggestedExistingNote String?  @map("suggested_existing_note")
+  status               String    @default("pending")
+  opencodeSessionId    String?   @map("opencode_session_id")
+  createdAt            DateTime  @default(now()) @map("created_at")
+  resolvedAt           DateTime? @map("resolved_at")
+
+  @@index([status])
+  @@index([noteId])
+  @@index([filepath])
+  @@index([suggestedType])
+  @@map("entity_suggestions")
+}
+
+// DingTalk conversations/messages are managed by services/dingtalk-bridge via raw SQL.
+// They are intentionally not represented here so Prisma Migrate does not touch them.
+
+// ─── DingTalk Runtime Intelligence State ──────────────────────────────────────
+model PromiseEntry {
+  id          String   @id @default(cuid())
+  // 去重指纹：source + sourceRef + 正文归一化哈希，同一条承诺只入账一次。
+  fingerprint String   @unique
+  // chat（钉钉消息）| minutes（AI 听记）| manual（手工/AI 工具录入）
+  source      String   @default("chat")
+  // self（张三本人承诺）| ai（监控 AI 代发的承诺）
+  maker       String   @default("self")
+  makerName   String?
+  counterparty String  @default("")
+  // 承诺原话摘录
+  quote       String   @default("")
+  // 归一化后要做的事
+  task        String   @default("")
+  dueAt       DateTime?
+  // 对方说了明确时间是 true；“回头/下周内”这类模糊推断是 false
+  dueKnown    Boolean  @default(false)
+  conversationId    String?
+  conversationTitle String?
+  // messageId（chat）或 meeting note 相对路径（minutes）
+  sourceRef   String?
+  // open | fulfilled | cancelled
+  status      String   @default("open")
+  // maker=self 时联动创建的看板任务笔记（tasks/…md）
+  taskNotePath String? @map("task_note_path")
+  fulfilledAt DateTime? @map("fulfilled_at")
+  remindedAt  DateTime? @map("reminded_at")
+  gbrainSyncedAt DateTime? @map("gbrain_synced_at")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@index([status, dueAt])
+  @@index([maker, status])
+  @@index([sourceRef])
+  @@map("promise_entries")
+}
+
+model DingTalkConversationState {
+  id                   String    @id @default(cuid())
+  openConversationId     String    @unique @map("open_conversation_id")
+  lastAnalyzedOpenMessageId String? @map("last_analyzed_open_message_id")
+  lastAnalyzedAt         DateTime? @map("last_analyzed_at")
+  rollingState           Json     @default("{}")
+  stateVersion           Int      @default(1) @map("state_version")
+  backlog                Boolean  @default(false)
+  createdAt              DateTime @default(now()) @map("created_at")
+  updatedAt              DateTime @updatedAt @map("updated_at")
+
+  @@index([openConversationId])
+  @@index([lastAnalyzedAt])
+  @@map("dingtalk_conversation_states")
+}
+
+model DingTalkAnalysisRun {
+  id            String    @id @default(cuid())
+  runKey        String    @unique @map("run_key")
+  period        String    // morning | lunch | eod
+  timezone      String    @default("Asia/Shanghai")
+  windowStart   DateTime  @map("window_start")
+  windowEnd     DateTime  @map("window_end")
+  status        String    @default("running") // running | succeeded | failed
+  model         String?
+  promptVersion String?   @map("prompt_version")
+  artifact      Json?
+  digestPath    String?   @map("digest_path")
+  error         String?
+  attempts      Int       @default(1)
+  startedAt     DateTime  @default(now()) @map("started_at")
+  finishedAt    DateTime? @map("finished_at")
+
+  @@index([status])
+  @@index([startedAt])
+  @@map("dingtalk_analysis_runs")
+}
+
+model AttentionItem {
+  id            String    @id @default(cuid())
+  type          String
+  title         String
+  summary       String    @default("")
+  topic         String?
+  status        String    @default("OPEN")
+  myInvolvement String?   @map("my_involvement")
+  whyRelevant   String?   @map("why_relevant")
+  suggestedAction String? @map("suggested_action")
+  displaySummary String?  @map("display_summary")
+  confidence    Float     @default(0)
+  tier          String?
+  explicitDueAt DateTime? @map("explicit_due_at")
+  inferredDueAt DateTime? @map("inferred_due_at")
+  conversationIds String[] @map("conversation_ids")
+  linkedPeople  String[]  @map("linked_people")
+  linkedProjects String[] @map("linked_projects")
+  fingerprint   String    @unique
+  createdRunId  String    @map("created_run_id")
+  lastRunId     String    @map("last_run_id")
+  taskNotePath  String?   @map("task_note_path")
+  pushedAt      DateTime? @map("pushed_at")
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+  resolvedAt    DateTime? @map("resolved_at")
+  snoozedUntil  DateTime? @map("snoozed_until")
+  supersededBy  String?   @map("superseded_by")
+
+  sources       AttentionItemSource[]
+  feedback      AttentionFeedback[]
+
+  @@index([status])
+  @@index([type, status])
+  @@index([fingerprint, status])
+  @@index([snoozedUntil])
+  @@index([resolvedAt])
+  @@index([createdRunId])
+  @@index([lastRunId])
+  @@map("attention_items")
+}
+
+model AttentionItemSource {
+  id            String   @id @default(cuid())
+  attentionId   String   @map("attention_id")
+  attention     AttentionItem @relation(fields: [attentionId], references: [id], onDelete: Cascade)
+  conversationId String  @map("conversation_id")
+  openMessageId  String   @map("open_message_id")
+  messageAt      DateTime @map("message_at")
+
+  @@unique([attentionId, openMessageId])
+  @@index([conversationId])
+  @@index([openMessageId])
+  @@map("attention_item_sources")
+}
+
+model AttentionFeedback {
+  id              String   @id @default(cuid())
+  attentionId     String?  @map("attention_id")
+  attention       AttentionItem? @relation(fields: [attentionId], references: [id], onDelete: SetNull)
+  conversationId  String?  @map("conversation_id")
+  kind            String
+  value           Json?
+  createdAt       DateTime @default(now()) @map("created_at")
+
+  @@index([attentionId])
+  @@index([conversationId])
+  @@index([kind])
+  @@map("attention_feedback")
+}
+
+model DingTalkStudentEvent {
+  id              String    @id @default(cuid())
+  studentId       String    @map("student_id")
+  studentName     String    @map("student_name")
+  conversationId  String    @map("conversation_id")
+  conversationTitle String? @map("conversation_title")
+  kind            String    // dm_student | dm_parent | group_own | mention
+  messageId       String    @map("message_id")
+  openMessageId   String    @map("open_message_id")
+  senderName      String?   @map("sender_name")
+  excerpt         String    @default("")
+  createdAt       DateTime  @map("created_at")
+  summarizedAt    DateTime? @map("summarized_at")
+  createdRunId    String?   @map("created_run_id")
+
+  @@unique([openMessageId, studentId])
+  @@index([studentId, summarizedAt])
+  @@index([createdAt])
+  @@map("dingtalk_student_events")
+}
+
+model DingTalkStudentCursor {
+  id                 String   @id @default(cuid())
+  studentId          String   @unique @map("student_id")
+  lastAnalyzedOpenMessageId String? @map("last_analyzed_open_message_id")
+  lastAnalyzedAt     DateTime? @map("last_analyzed_at")
+  createdAt          DateTime @default(now()) @map("created_at")
+  updatedAt          DateTime @updatedAt @map("updated_at")
+
+  @@map("dingtalk_student_cursors")
+}
+
+model LlmTier {
+  tier      String   @id
+  model     String
+  baseUrl   String   @map("base_url")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("llm_tiers")
+}
+
+// ─── HermesSessionPin: Pinned chat sessions per Hermes profile ───────────────
+model HermesSessionPin {
+  id        String   @id @default(cuid())
+  profile   String
+  sessionId String   @map("session_id")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@unique([profile, sessionId])
+  @@index([profile, createdAt])
+  @@map("hermes_session_pins")
+}
+
+// ─── AppSetting: runtime-editable app settings (Settings page / setup chat) ──
+// Generic key/value store; the schema of each key lives in
+// lib/settings/registry.js. Precedence everywhere: DB row > env > registry
+// default. Secrets are stored write-only (never returned by the API).
+model AppSetting {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("app_settings")
+}
+
+// ─── TerminalHost: SSH targets reachable through the terminal-gateway ────────
+// credentialRef is an ALIAS into the sidecar's read-only key directory
+// (<ref>_ed25519) — never key material. hostKeySha256 pins the expected host
+// key fingerprint ("SHA256:<base64>", ssh-keygen -lf format); sessions fail
+// closed when missing or mismatched. allowedIdentities empty = admins only.
+model TerminalHost {
+  id               String   @id @default(cuid())
+  slug             String   @unique
+  displayName      String   @map("display_name")
+  sshHost          String   @map("ssh_host")
+  sshPort          Int      @default(22) @map("ssh_port")
+  sshUser          String   @map("ssh_user")
+  credentialRef    String   @default("default") @map("credential_ref")
+  hostKeySha256    String?  @map("host_key_sha256")
+  allowedIdentities String[] @map("allowed_identities")
+  enabled          Boolean  @default(true)
+  createdAt        DateTime @default(now()) @map("created_at")
+  updatedAt        DateTime @updatedAt @map("updated_at")
+
+  sessions TerminalSession[]
+
+  @@map("terminal_hosts")
+}
+
+// ─── TerminalSession: audit metadata for terminal usage (no content) ─────────
+model TerminalSession {
+  id             String    @id
+  identity       String
+  hostId         String    @map("host_id")
+  status         String    // pending | active | grace | closed | failed
+  clientMeta     Json?     @map("client_meta")
+  bytesIn        BigInt    @default(0) @map("bytes_in")
+  bytesOut       BigInt    @default(0) @map("bytes_out")
+  createdAt      DateTime  @default(now()) @map("created_at")
+  connectedAt    DateTime? @map("connected_at")
+  lastActivityAt DateTime? @map("last_activity_at")
+  closedAt       DateTime? @map("closed_at")
+  closeReason    String?   @map("close_reason")
+
+  host TerminalHost @relation(fields: [hostId], references: [id], onDelete: Restrict)
+
+  @@index([identity, status])
+  @@index([hostId, status])
+  @@index([createdAt])
+  @@map("terminal_sessions")
+}
+
+/// 通知去重台账（lib/notify.js）。dedupeKey 唯一：同一事件只推一次。
+model NotificationEvent {
+  id        String   @id @default(cuid())
+  dedupeKey String   @unique @map("dedupe_key")
+  kind      String   @default("general")
+  title     String   @default("")
+  body      String   @default("")
+  url       String   @default("/")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([createdAt])
+  @@map("notification_events")
+}

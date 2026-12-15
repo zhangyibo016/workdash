@@ -1,0 +1,6 @@
+#!/bin/sh
+# Placeholder mounted at /usr/local/bin/dws when DWS_HOST_PATH is not set.
+# It keeps the container bootable without the real DingTalk CLI; any DingTalk
+# action fails loudly instead of silently doing nothing.
+echo "dws is not installed in this deployment. Set DWS_HOST_PATH (and the DWS_* paths) in .env to enable DingTalk. See README.md." >&2
+exit 127

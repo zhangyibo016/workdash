@@ -1,0 +1,2758 @@
+@import 'tailwindcss';
+
+/* Tailwind 默认过渡曲线也换成回弹弹簧：所有 transition-* 工具类
+   （颜色、透明度、位移）不再使用框架默认的 ease。 */
+@theme {
+  --default-transition-timing-function: cubic-bezier(0.22, 1.36, 0.36, 1);
+  --default-transition-duration: 220ms;
+}
+
+:root {
+  /* Core palette — v3 日式浅色（和纸暖底 + 抹茶绿）
+     低饱和暖色基底，功能色克制使用。 */
+  --background: #f6f4ee; /* 和纸暖底 */
+  --surface-canvas-subtle: #faf8f3;
+  --surface-container-low: #f1efe8; /* 侧栏底 */
+  --surface-container: #ebe9e1;
+  --surface-container-high: #e3e0d7;
+  --surface-container-highest: #dbd8ce;
+  --surface-container-lowest: #fcfbf7; /* 卡片主体 */
+  --surface-dim: #efede6;
+
+  --on-surface: #2b2a24;
+  --on-surface-variant: #5d584d;
+  --outline: #8a8375;
+  --outline-variant: #d8d2c5;
+
+  --primary: #4f7f6a; /* 抹茶绿：CTA / 激活态 / 关键指示 */
+  --primary-container: #5f927b;
+  --primary-dim: #3f6b58;
+  --error: #ff3b30;
+  --error-container: rgba(255, 59, 48, 0.08);
+  --on-error-container: #d70015;
+  --tertiary-fixed: #a9edbd;
+  --on-tertiary-fixed: #157347;
+
+  /* App-level aliases */
+  --bg-primary: var(--background);
+  --bg-secondary: var(--surface-container-low);
+  --bg-tertiary: var(--surface-container);
+  --bg-elevated: var(--surface-container-high);
+  --bg-hover: rgba(43, 42, 36, 0.05);
+  --bg-active: rgba(43, 42, 36, 0.09);
+  --surface-card: var(--surface-container-lowest);
+  --surface-card-hover: var(--surface-container-lowest);
+
+  /* 按钮语义色 */
+  --btn-primary-bg: #4f7f6a;
+  --btn-primary-text: #fcfbf7;
+  --btn-primary-hover: #5f927b;
+  --btn-secondary-bg: rgba(43, 42, 36, 0.05);
+  --btn-secondary-hover: rgba(43, 42, 36, 0.09);
+  --btn-ghost-hover: rgba(43, 42, 36, 0.05);
+  --btn-outline-border: rgba(43, 42, 36, 0.16);
+  --btn-outline-hover: rgba(43, 42, 36, 0.03);
+  --input-bg: #fcfbf7;
+  --input-border: rgba(43, 42, 36, 0.16);
+
+  --text-primary: var(--on-surface);
+  --text-secondary: var(--on-surface-variant);
+  --text-tertiary: var(--outline);
+  --text-muted: var(--outline);
+  --text-inverse: #fcfbf7;
+
+  --accent: var(--primary);
+  --accent-hover: var(--primary-container);
+  --accent-muted: rgba(79, 127, 106, 0.12);
+  --accent-glow: rgba(79, 127, 106, 0.22);
+
+  /* Domain colors — Apple 灵动绿/警示橙/紧急红（文字档做了压深保对比） */
+  --status-todo: #b25000;
+  --status-doing: var(--primary);
+  --status-done: #248a3d;
+  --status-active: #b25000;
+  --status-project-done: var(--primary);
+  --status-project-idea: #b25000;
+  --status-backburner: #86868b;
+  --status-exploring: var(--primary);
+  --status-finished: #248a3d;
+  --status-abandoned: #d70015;
+
+  /* Idea funnel statuses */
+  --idea-captured: #86868b;
+  --idea-incubating: #b25000;
+  --idea-exploring: var(--primary);
+  --idea-graduated: #248a3d;
+  --idea-shipped: #0f766e;
+  --idea-retired: #8e4ec6;
+  --idea-abandoned: #d70015;
+  --priority-high: #d70015;
+  --priority-medium: #b25000;
+  --priority-low: #86868b;
+
+  --success: #248a3d;
+  --warning: #b25000;
+  --error-strong: #d70015;
+  --info: var(--primary);
+
+  /* Retina hairlines */
+  --border: rgba(43, 42, 36, 0.12);
+  --border-hover: rgba(43, 42, 36, 0.24);
+  --border-focus: var(--primary);
+
+  --shadow-sm: 0 1px 2px rgba(90, 80, 60, 0.06);
+  --shadow-md: 0 8px 24px rgba(90, 80, 60, 0.08);
+  --shadow-lg: 0 20px 50px rgba(90, 80, 60, 0.1);
+  /* apple-card：默认悬浮卡片柔和弥散阴影 */
+  --ambient-shadow: 0 0 0 1px rgba(43, 42, 36, 0.06);
+  --ambient-shadow-hover: 0 0 0 1px rgba(43, 42, 36, 0.12);
+  /* apple-float：悬浮胶囊/弹出菜单专属深度投影 */
+  --shadow-float:
+    0 12px 32px -4px rgba(0, 0, 0, 0.06), 0 4px 12px rgba(0, 0, 0, 0.03);
+  /* 模态/抽屉：更深的悬浮投影 */
+  --shadow-xl: 0 12px 40px rgba(0, 0, 0, 0.14), 0 4px 12px rgba(0, 0, 0, 0.06);
+
+  /* 动效时长（配合 --ease-apple-* 曲线使用） */
+  --motion-fast: 160ms;
+  --motion-base: 240ms;
+  --motion-slow: 420ms;
+
+  /* 字体族标准栈：系统 SF Pro / PingFang 优先，Inter 仅作兜底 */
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Inter',
+    'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei',
+    sans-serif;
+  --font-mono: 'Geist Mono', 'JetBrains Mono', ui-monospace, monospace;
+  --font-serif:
+    'Instrument Serif', 'Newsreader', 'Hiragino Mincho ProN', 'Yu Mincho',
+    Georgia, 'Songti SC', serif;
+
+  /* ── 聊天皮肤变量（Hermes chat skin tokens）───────────────
+     默认值 = 当前浅色主题的气泡形态。chatgpt / claude 两套深色主题
+     各自覆盖这些值，MessageBubble / Transcript / Composer 只认变量。 */
+  --chat-user-bubble-bg: rgba(
+    120,
+    120,
+    128,
+    0.22
+  ); /* iOS 玻璃浅灰，透出环境光 */
+  --chat-user-bubble-fg: var(--text-primary);
+  --chat-ai-bubble-bg: transparent;
+  --chat-ai-bubble-border: transparent;
+  --chat-ai-bubble-fg: var(--text-primary);
+  --chat-composer-bg: var(--surface-card);
+  --chat-composer-border: var(--border);
+  --chat-composer-input-bg: var(--surface-container-low);
+  --chat-stream-max-width: 72rem;
+  --chat-message-gap: 0.75rem;
+
+  /* Typography scale */
+  --display-md: 2.75rem;
+  --headline-sm: 1.5rem;
+  --title-sm: 1rem;
+  --body-md: 0.875rem;
+  --label-sm: 0.6875rem;
+
+  /* Spacing scale: 4/8/12/16/20/24/32/48 */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+
+  /* 连续曲率圆角（Apple Continuous Squircle） */
+  --radius-sm: 0.375rem; /* 6px — 微标/代码块 */
+  --radius-md: 0.625rem; /* 10px — 按钮/下拉/嵌套子项 */
+  --radius-lg: 0.875rem; /* 14px — 输入框/常用按钮 */
+  --radius-xl: 1.125rem; /* 18px — 标准卡片容器 */
+  --radius-full: 9999px;
+
+  --sidebar-width: 240px;
+  --sidebar-width-collapsed: 72px;
+  --header-height: 52px;
+  /* iOS 刘海/状态栏高度（viewport-fit=cover 时生效；桌面与普通浏览器为 0） */
+  --safe-area-top: env(safe-area-inset-top, 0px);
+  /* 顶栏实际顶部位置：不用完整让开状态栏，往上收一点（少让 12px），
+     视觉更紧凑，同时状态栏文字仍不压住顶栏内容。 */
+  --chrome-top: max(0px, calc(env(safe-area-inset-top, 0px) - 12px));
+  --z-drawer: 30; /* 侧边抽屉 + 遮罩（在 header 之下，内容从 header 下缘开始） */
+  --z-dialog: 50; /* 模态对话框 */
+  --z-toast: 60; /* 全局提示（永远压在最上面） */
+  --content-max-width: 1400px;
+
+  /* 动效曲线：全站统一为右上角通知卡片的回弹弹簧曲线。
+     进/退场、悬停、抽屉、路由转场都用它；只有无限循环的环境动效
+     （星场旋转、极光漂移）保留线性，否则每轮循环会顿一下。 */
+  --ease-spring-pop: cubic-bezier(0.22, 1.36, 0.36, 1);
+  --ease-apple-spring: var(--ease-spring-pop);
+  --ease-apple-smooth: cubic-bezier(0.4, 0, 1, 1);
+  --ease-apple-snappy: var(--ease-spring-pop);
+  --ease-in-out-soft: var(--ease-spring-pop);
+  --transition-fast: 180ms var(--ease-apple-spring);
+  --transition-base: 260ms var(--ease-apple-spring);
+  --transition-slow: 380ms var(--ease-apple-spring);
+
+  --kanban-col-bg: var(--surface-container-low);
+  --kanban-card-bg: var(--surface-container-lowest);
+
+  /* Tailwind semantic token aliases */
+  --foreground: var(--text-primary);
+  --card: var(--surface-card);
+  --card-foreground: var(--text-primary);
+  --popover: var(--surface-container-lowest);
+  --popover-foreground: var(--text-primary);
+  --secondary: var(--bg-elevated);
+  --secondary-foreground: var(--text-primary);
+  --muted: var(--bg-tertiary);
+  --muted-foreground: var(--text-secondary);
+  --destructive: var(--error);
+  --destructive-foreground: #fff;
+  --ring: var(--accent);
+  --input: var(--border);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: #fff;
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text-primary);
+  font-size: var(--body-md);
+  line-height: 1.6;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  /* Remove 300ms tap delay on touch devices */
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ── 环境光画布（Ambient Canvas）────────────────────────────
+   纯平色底上毛玻璃永远「看不出毛玻璃」——透光材质需要背后有
+   可折射的光。这里铺一层 fixed 的极淡彩色光晕（Apple 官网式
+   aurora，克制的单色系），所有 glass 材质都从它上面取样。 */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      42rem 30rem at 6% -8%,
+      rgba(0, 113, 227, 0.06),
+      transparent 62%
+    ),
+    radial-gradient(
+      52rem 36rem at 106% 10%,
+      rgba(94, 92, 230, 0.05),
+      transparent 60%
+    ),
+    radial-gradient(
+      46rem 32rem at 50% 116%,
+      rgba(255, 149, 0, 0.03),
+      transparent 62%
+    ),
+    radial-gradient(
+      30rem 24rem at 88% 86%,
+      rgba(52, 199, 89, 0.03),
+      transparent 60%
+    );
+}
+
+/* ── Apple Music 式流动环境光（Ambient Flow）────────────────
+   桌面端专属（≥768px）：三团柔边色斑缓慢漂移缩放，透过毛玻璃
+   材质产生可感知但不喧宾夺主的色彩流动。
+   性能纪律：
+   · 手机端 display:none —— 完全不建合成层，零开销；
+   · 色斑自带柔边渐变（不用 filter:blur），只动画 transform，
+     全程 GPU 合成，不触发重绘；
+   · prefers-reduced-motion 用户直接整个关闭。 */
+.ambient-flow {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .ambient-flow {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .ambient-flow i {
+    position: absolute;
+    display: block;
+    border-radius: 50%;
+    will-change: transform;
+  }
+
+  /* Apple 蓝：左上，顺时针大回旋 */
+  .ambient-flow i:nth-child(1) {
+    width: 46rem;
+    height: 46rem;
+    left: -8rem;
+    top: -12rem;
+    background: radial-gradient(
+      circle at 50% 50%,
+      rgba(0, 113, 227, 0.1),
+      rgba(0, 113, 227, 0.045) 42%,
+      transparent 70%
+    );
+    animation: flow-drift-1 32s ease-in-out infinite alternate;
+  }
+
+  /* 紫：右侧，反向漂移 */
+  .ambient-flow i:nth-child(2) {
+    width: 40rem;
+    height: 40rem;
+    right: -10rem;
+    top: 16%;
+    background: radial-gradient(
+      circle at 50% 50%,
+      rgba(94, 92, 230, 0.09),
+      rgba(94, 92, 230, 0.04) 42%,
+      transparent 70%
+    );
+    animation: flow-drift-2 27s ease-in-out infinite alternate;
+  }
+
+  /* 暖橙：底部中央，单一色相避免混色发灰 */
+  .ambient-flow i:nth-child(3) {
+    width: 44rem;
+    height: 44rem;
+    left: 26%;
+    bottom: -18rem;
+    background: radial-gradient(
+      circle at 50% 50%,
+      rgba(255, 149, 0, 0.07),
+      rgba(255, 149, 0, 0.03) 45%,
+      transparent 70%
+    );
+    animation: flow-drift-3 36s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes flow-drift-1 {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(9rem, 5rem, 0) scale(1.14);
+  }
+  to {
+    transform: translate3d(4rem, 10rem, 0) scale(0.94);
+  }
+}
+
+@keyframes flow-drift-2 {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-8rem, 6rem, 0) scale(0.9);
+  }
+  to {
+    transform: translate3d(-3rem, -4rem, 0) scale(1.12);
+  }
+}
+
+@keyframes flow-drift-3 {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(6rem, -5rem, 0) scale(1.1);
+  }
+  to {
+    transform: translate3d(-7rem, -2rem, 0) scale(0.95);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-flow {
+    display: none;
+  }
+}
+
+/* ── v3 设计令牌层 ────────────────────────────────────────────
+   L6：深空 HUD 基线。覆盖 CSS 变量与 v3 专属工具类。
+   色彩：深空底 #03050B、半透明暗面板、发丝线、电蓝 #7C97FF、暖橙少量火花。
+   字体三声部：Instrument Serif / Geist / Geist Mono。 */
+:root {
+  --background: #05070d;
+  --foreground: #eef2fa;
+  --surface-canvas-subtle: #070a12;
+  --surface-container-low: #0a0f19;
+  --surface-container: #0d1420;
+  --surface-container-high: #111a2a;
+  --surface-container-highest: #162135;
+  --surface-container-lowest: #0a1019;
+  --surface-dim: #010206;
+
+  --on-surface: #eef2fa;
+  --on-surface-variant: rgba(238, 242, 250, 0.86);
+  --outline: rgba(238, 242, 250, 0.66);
+  --outline-variant: rgba(238, 242, 250, 0.16);
+
+  --primary: #7c97ff;
+  --primary-container: #93a8ff;
+  --primary-dim: #5f7cf0;
+
+  --bg-primary: var(--background);
+  --bg-secondary: #090e17;
+  --bg-tertiary: #101826;
+  --bg-elevated: #141d2d;
+  --bg-hover: rgba(238, 242, 250, 0.08);
+  --bg-active: rgba(238, 242, 250, 0.13);
+  --surface-card: #0b111c;
+  --surface-card-hover: #101828;
+
+  --text-primary: var(--on-surface);
+  --text-secondary: var(--on-surface-variant);
+  --text-tertiary: rgba(238, 242, 250, 0.7);
+  --text-muted: rgba(238, 242, 250, 0.54);
+  --text-inverse: #05070d;
+
+  --accent: var(--primary);
+  --accent-hover: var(--primary-container);
+  --accent-muted: rgba(124, 151, 255, 0.14);
+  --accent-glow: rgba(124, 151, 255, 0.3);
+
+  /* v3 按钮：主按钮用电蓝，避免深色底上出现黑按钮或白按钮 */
+  --btn-primary-bg: #7c97ff;
+  --btn-primary-text: #03050b;
+  --btn-primary-hover: #93a8ff;
+  --btn-secondary-bg: rgba(233, 237, 245, 0.08);
+  --btn-secondary-hover: rgba(233, 237, 245, 0.14);
+  --btn-ghost-hover: rgba(233, 237, 245, 0.08);
+  --btn-outline-border: rgba(233, 237, 245, 0.18);
+  --btn-outline-hover: rgba(233, 237, 245, 0.06);
+  --input-bg: rgba(233, 237, 245, 0.04);
+  --input-border: rgba(233, 237, 245, 0.16);
+
+  --border: rgba(233, 237, 245, 0.11);
+  --border-hover: rgba(233, 237, 245, 0.26);
+  --border-focus: var(--primary);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.5);
+  --ambient-shadow: 0 0 0 1px rgba(233, 237, 245, 0.06);
+  --ambient-shadow-hover: 0 0 0 1px rgba(233, 237, 245, 0.14);
+
+  --font-sans:
+    'Geist', 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'PingFang SC',
+    'Microsoft YaHei', sans-serif;
+  --font-serif: 'Instrument Serif', 'Newsreader', Georgia, 'Songti SC', serif;
+  --font-mono: 'Geist Mono', 'JetBrains Mono', ui-monospace, monospace;
+}
+
+/* ── v3 日式浅色（data-v3theme="light"）────────────────────────
+   浅米灰纸底 + 抹茶绿 + 淡樱，细线、低对比、克制。
+   米黄只保留极低饱和的暖调：是「浅」，不是靠提亮变白。
+   浅色令牌。 */
+:root[data-v3theme='light'] {
+  --background: #f6f4ee;
+  --foreground: #2b2a24;
+  --surface-canvas-subtle: #faf8f3;
+  --surface-container-low: #f1efe8;
+  --surface-container: #ebe9e1;
+  --surface-container-high: #e3e0d7;
+  --surface-container-highest: #dbd8ce;
+  --surface-container-lowest: #fcfbf7;
+  --surface-dim: #efede6;
+
+  --on-surface: #2b2a24;
+  --on-surface-variant: #5d584d;
+  --outline: #8a8375;
+  --outline-variant: #d8d2c5;
+
+  --primary: #4f7f6a;
+  --primary-container: #5f927b;
+  --primary-dim: #3f6b58;
+
+  --bg-primary: var(--background);
+  --bg-secondary: #faf8f3;
+  --bg-tertiary: #f2f0e9;
+  --bg-elevated: #fcfbf7;
+  --bg-hover: rgba(43, 42, 36, 0.05);
+  --bg-active: rgba(43, 42, 36, 0.09);
+  --surface-card: #fcfbf7;
+  --surface-card-hover: #fffefb;
+
+  --text-primary: var(--on-surface);
+  --text-secondary: var(--on-surface-variant);
+  --text-tertiary: #837c6e;
+  --text-muted: #9a9284;
+  --text-inverse: #fcfbf7;
+
+  --accent: var(--primary);
+  --accent-hover: var(--primary-container);
+  --accent-muted: rgba(79, 127, 106, 0.12);
+  --accent-glow: rgba(79, 127, 106, 0.22);
+
+  --btn-primary-bg: #4f7f6a;
+  --btn-primary-text: #fcfbf7;
+  --btn-primary-hover: #5f927b;
+  --btn-secondary-bg: rgba(43, 42, 36, 0.05);
+  --btn-secondary-hover: rgba(43, 42, 36, 0.09);
+  --btn-ghost-hover: rgba(43, 42, 36, 0.05);
+  --btn-outline-border: rgba(43, 42, 36, 0.16);
+  --btn-outline-hover: rgba(43, 42, 36, 0.03);
+  --input-bg: #fcfbf7;
+  --input-border: rgba(43, 42, 36, 0.16);
+
+  --border: rgba(43, 42, 36, 0.12);
+  --border-hover: rgba(43, 42, 36, 0.24);
+  --border-focus: var(--primary);
+
+  --shadow-sm: 0 1px 2px rgba(90, 80, 60, 0.06);
+  --shadow-md: 0 8px 24px rgba(90, 80, 60, 0.08);
+  --shadow-lg: 0 20px 50px rgba(90, 80, 60, 0.1);
+  --ambient-shadow: 0 0 0 1px rgba(43, 42, 36, 0.06);
+  --ambient-shadow-hover: 0 0 0 1px rgba(43, 42, 36, 0.12);
+
+  --font-serif:
+    'Instrument Serif', 'Newsreader', 'Hiragino Mincho ProN', 'Yu Mincho',
+    Georgia, 'Songti SC', serif;
+}
+
+/* 让原生滚动条、表单控件跟随主题；否则深空主题下仍是浅色系统控件。 */
+:root[data-v3theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-v3theme='dark'],
+:root:not([data-v3theme='light']) {
+  color-scheme: dark;
+}
+
+:root[data-v3theme='light'] body::before {
+  background:
+    radial-gradient(
+      60% 45% at 10% -6%,
+      rgba(126, 166, 140, 0.14),
+      transparent 68%
+    ),
+    radial-gradient(
+      55% 40% at 90% 8%,
+      rgba(224, 166, 166, 0.11),
+      transparent 70%
+    ),
+    radial-gradient(
+      70% 50% at 50% 112%,
+      rgba(178, 198, 168, 0.1),
+      transparent 72%
+    );
+}
+
+:root[data-v3theme='light'] [data-shell='header'],
+:root[data-v3theme='light'] [data-shell='sidebar'] {
+  background: #f7f5ef;
+  border-color: var(--border);
+}
+
+:root[data-v3theme='light'] .hud-label {
+  color: var(--text-tertiary);
+}
+
+:root[data-v3theme='light'] .hud-frame {
+  background: #fcfbf7;
+}
+
+:root[data-v3theme='light'] .hud-panel {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 1px 2px rgba(90, 80, 60, 0.04);
+}
+
+:root[data-v3theme='light'] .material-glass,
+:root[data-v3theme='light'] .material-float,
+:root[data-v3theme='light'] .material-card,
+:root[data-v3theme='light'] .glass-panel {
+  background: var(--surface-card);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  border-color: var(--border);
+}
+
+:root[data-v3theme='light'] .material-composer {
+  background: #fcfbf7;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 -8px 24px rgba(90, 80, 60, 0.1);
+}
+
+:root[data-v3theme='light'] .chat-frost-fade {
+  background: rgba(246, 244, 238, 0.62);
+}
+
+:root[data-v3theme='light'] .card-lift:hover {
+  box-shadow: 0 10px 24px -6px rgba(90, 80, 60, 0.18);
+}
+
+:root[data-v3theme='light'] .bg-white\/60 {
+  background-color: #f8f6f0 !important;
+}
+
+:root[data-v3theme='light'] input::placeholder,
+:root[data-v3theme='light'] textarea::placeholder {
+  color: rgba(43, 42, 36, 0.42);
+}
+
+/* 日式浅色下几何更柔：纸张感来自小圆角，而不是深空 HUD 的切角 */
+:root[data-v3theme='light'] .rounded-xl,
+:root[data-v3theme='light'] .rounded-lg {
+  border-radius: 8px !important;
+}
+
+:root[data-v3theme='light'] .rounded-md {
+  border-radius: 6px !important;
+}
+
+:root[data-v3theme='light'] .hud-panel {
+  border-radius: 10px;
+}
+
+/* 深色下用的暖橙在纸底上对比不足，压深一档 */
+:root[data-v3theme='light'] .text-\[\#ffa66c\] {
+  color: #b4651f !important;
+}
+
+/* L2 壳层：顶栏/侧栏用不透明深色，保证文字对比与滚动稳定（仅 v3 生效）。
+   注意：底色已经不透明，组件上遗留的 backdrop-blur-2xl 只会让浏览器
+   每帧对整块固定区域重复采样 + 高斯模糊（实测软件渲染下 GPU 进程常驻
+   ~47% CPU、深空主题叠加星场时接近 100%），必须关掉。 */
+:root [data-shell='header'],
+:root [data-shell='sidebar'] {
+  background: #060a12;
+  border-color: var(--border);
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* v3 里关闭旧 Aurora：整页星场是唯一环境动效，避免多主视觉抢戏。 */
+:root .ambient-flow {
+  display: none;
+}
+
+/* ── HUD 工具类（仅 v3）────────────────────────────────────── */
+:root .hud-serif {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+:root .hud-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+:root .hud-label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.35;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(238, 242, 250, 0.7);
+}
+
+/* 细线外框 + 四角切角强调 */
+:root .hud-frame {
+  position: relative;
+  border: 1px solid var(--border);
+  background: #080c15;
+}
+
+:root .hud-frame::before,
+:root .hud-frame::after {
+  content: '';
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: var(--border-hover);
+  pointer-events: none;
+}
+
+:root .hud-frame::before {
+  top: -1px;
+  left: -1px;
+  border-top: 1px solid;
+  border-left: 1px solid;
+}
+
+:root .hud-frame::after {
+  right: -1px;
+  bottom: -1px;
+  border-right: 1px solid;
+  border-bottom: 1px solid;
+}
+
+/* 半透明暗面板 + 发丝线，不用重阴影 */
+:root .hud-panel {
+  border: 1px solid var(--border);
+  background: var(--surface-card);
+}
+
+/* 滚动进场：滑入 + 解除模糊；离开视口移除 is-in 可重触发 */
+:root .reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  filter: blur(10px);
+  transition:
+    opacity 0.9s cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1),
+    filter 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+:root .reveal.reveal-left {
+  transform: translateX(-30px);
+}
+
+:root .reveal.reveal-right {
+  transform: translateX(30px);
+}
+
+:root .reveal.is-in {
+  opacity: 1;
+  transform: none;
+  filter: blur(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root .reveal {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+}
+
+/* ── v3 深色适配层 ────────────────────────────────────────────
+   目标：经典组件里大量硬编码的 bg-white / 黑色 hover 在深空底上不再
+   变成刺眼白块。 */
+:root body::before {
+  content: '';
+  position: fixed;
+  inset: -10%;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      60% 45% at 12% -5%,
+      rgba(70, 92, 190, 0.1),
+      transparent 68%
+    ),
+    radial-gradient(
+      55% 40% at 88% 12%,
+      rgba(40, 58, 150, 0.08),
+      transparent 70%
+    ),
+    radial-gradient(
+      70% 50% at 50% 110%,
+      rgba(24, 34, 90, 0.07),
+      transparent 72%
+    );
+}
+
+/* 硬编码白色面板 → 深色面板 */
+:root .bg-white {
+  background-color: var(--surface-card) !important;
+}
+
+:root .bg-white\/60 {
+  background-color: #060a12 !important;
+}
+
+/* 硬编码黑色 hover → 浅色 hover */
+:root .hover\:bg-black\/5:hover,
+:root .hover\:bg-black\/10:hover {
+  background-color: var(--bg-hover) !important;
+}
+
+/* 读性：v3 下把最常用的两档小字略微放大，并提高行高 */
+:root body {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+:root .text-xs {
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+:root .text-sm {
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+/* 分隔线在深色下用发丝线 */
+:root .divide-black\/5 > :not([hidden]) ~ :not([hidden]),
+:root .divide-black\/10 > :not([hidden]) ~ :not([hidden]) {
+  border-color: var(--border) !important;
+}
+
+:root input::placeholder,
+:root textarea::placeholder {
+  color: rgba(238, 242, 250, 0.46);
+}
+
+/* 页面标题与卡片几何统一成工作台语汇 */
+:root .app-content h1 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+:root .page-header {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.75rem;
+}
+
+:root .page-header .subtitle {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: var(--text-tertiary);
+}
+
+/* 去大圆角，统一为小切角 */
+:root .rounded-xl {
+  border-radius: 3px !important;
+}
+
+:root .rounded-lg {
+  border-radius: 3px !important;
+}
+
+:root .rounded-md {
+  border-radius: 2px !important;
+}
+
+/* 经典材质系统在 v3 下全部改为不透明深色面板。
+   这是「白卡片/白面板」的主要来源（共享 Card、浮层、聊天输入框等）。 */
+:root .material-glass,
+:root .material-float,
+:root .material-card,
+:root .glass-panel {
+  background: var(--surface-card);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: inset 0 1px 0 rgba(238, 242, 250, 0.05);
+  border-color: var(--border);
+}
+
+:root .material-composer {
+  background: #0b111c;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow:
+    inset 0 1px 0 rgba(238, 242, 250, 0.06),
+    0 -8px 24px rgba(0, 0, 0, 0.35);
+}
+
+:root .chat-frost-fade {
+  background: rgba(5, 7, 13, 0.55);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+:root .card-lift:hover {
+  box-shadow: 0 10px 24px -6px rgba(0, 0, 0, 0.6);
+}
+
+/* 原生 select 下拉在深色下的可读性 */
+:root select option {
+  background-color: #0a0e18;
+  color: var(--text-primary);
+}
+
+/* ── v3 Dynamic Backdrop ────────────────────────────────────────
+   由顶栏主题切换控制。
+   仍沿用 .ambient-flow 的固定层底座（只动 transform/opacity、桌面端、
+   reduced-motion 关停），在其上换成 Aurora 配色并加一层静态噪点质感。 */
+:root .ambient-flow i:nth-child(1) {
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(110, 123, 255, 0.2),
+    rgba(110, 123, 255, 0.08) 42%,
+    transparent 70%
+  );
+}
+
+:root .ambient-flow i:nth-child(2) {
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(45, 212, 191, 0.16),
+    rgba(45, 212, 191, 0.06) 42%,
+    transparent 70%
+  );
+}
+
+:root .ambient-flow i:nth-child(3) {
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(226, 163, 60, 0.13),
+    rgba(226, 163, 60, 0.05) 45%,
+    transparent 70%
+  );
+}
+
+@media (min-width: 768px) {
+  /* 极光光带：缓慢旋转的 conic 渐变，柔边，只动 transform */
+  :root .ambient-flow::before {
+    content: '';
+    position: absolute;
+    inset: -20%;
+    border-radius: 50%;
+    background: conic-gradient(
+      from 0deg,
+      transparent 0deg,
+      rgba(110, 123, 255, 0.1) 90deg,
+      transparent 180deg,
+      rgba(45, 212, 191, 0.08) 270deg,
+      transparent 360deg
+    );
+    will-change: transform;
+    animation: aurora-rotate 60s linear infinite;
+  }
+
+  /* 静态细噪点：质感，不做动画 */
+  :root .ambient-flow::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+    opacity: 0.04;
+    pointer-events: none;
+  }
+}
+
+@keyframes aurora-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Consistent touch-action for interactive elements */
+button,
+a,
+[role='button'] {
+  touch-action: manipulation;
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--primary-container);
+}
+
+/* Layout shell */
+.app-shell {
+  min-height: 100vh;
+}
+
+.app-shell[data-sidebar-collapsed='true'] {
+  --sidebar-width: var(--sidebar-width-collapsed);
+}
+
+.app-main {
+  margin-left: var(--sidebar-width);
+  /* iOS PWA（viewport-fit=cover + standalone）：内容会顶到状态栏/刘海底下，
+     顶部按钮被遮。桌面端 env()=0，值不变。顶栏从 --chrome-top 开始
+     （比完整 safe-area 上移一点），内容跟着对齐。 */
+  padding-top: calc(var(--header-height) + var(--chrome-top, 0px));
+  min-height: 100vh;
+  transition: margin-left var(--transition-base);
+}
+
+nav[aria-label='Main navigation'] {
+  transition:
+    width var(--transition-base),
+    transform var(--transition-slow);
+}
+
+.app-content {
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: var(--space-8);
+  padding-bottom: var(--space-12);
+}
+
+/* Chat fills the shell beside the site sidebar and below the header. */
+.app-shell[data-route='chat'] .app-content,
+.app-shell[data-route='mail'] .app-content,
+.app-shell[data-route='hermes-frame'] .app-content,
+.app-shell[data-route='magpie'] .app-content,
+.app-shell[data-route='opencode-frame'] .app-content,
+.app-shell[data-route='wechat-frame'] .app-content,
+.app-shell[data-route='sandbox-desktop'] .app-content,
+.app-shell[data-route='terminal'] .app-content,
+.app-shell[data-route='browser'] .app-content,
+.app-shell[data-route='english'] .app-content {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  height: calc(100dvh - var(--header-height));
+  overflow: hidden;
+}
+
+.app-shell[data-route='chat'] .app-main,
+.app-shell[data-route='mail'] .app-main,
+.app-shell[data-route='hermes-frame'] .app-main,
+.app-shell[data-route='magpie'] .app-main,
+.app-shell[data-route='opencode-frame'] .app-main,
+.app-shell[data-route='wechat-frame'] .app-main,
+.app-shell[data-route='sandbox-desktop'] .app-main,
+.app-shell[data-route='terminal'] .app-main,
+.app-shell[data-route='browser'] .app-main,
+.app-shell[data-route='english'] .app-main {
+  min-height: 100dvh;
+}
+
+.page-header {
+  margin-bottom: var(--space-8);
+}
+
+.page-header h1 {
+  margin: 0;
+  font-size: var(--headline-sm);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.page-header .subtitle {
+  margin-top: var(--space-1);
+  font-size: var(--body-md);
+  color: var(--text-secondary);
+}
+
+.section-label {
+  margin-bottom: var(--space-4);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+/* Keep short desktop boards usable; phones use normal document flow. */
+.kanban-page {
+  height: auto;
+}
+
+@media (min-width: 768px) {
+  .kanban-page {
+    height: calc(
+      100dvh - var(--header-height) - var(--space-8) - var(--space-12)
+    );
+    min-height: 48rem;
+  }
+}
+
+/* Surfaces and effects */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+}
+
+.ambient-shadow {
+  box-shadow: var(--ambient-shadow);
+}
+
+.inner-glow {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Tables */
+.table-container {
+  overflow-x: auto;
+  border-radius: var(--radius-xl);
+}
+
+.empty-state {
+  text-align: center;
+  padding: var(--space-6) 0;
+  font-size: var(--body-md);
+  color: var(--text-secondary);
+}
+
+/* Scrollbars */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: #c7c7cc transparent;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c7c7cc;
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #aeaeb2;
+}
+
+/* 隐藏滚动条但保留滚动能力（侧边栏等沉浸区域） */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.board-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #d9dadc transparent;
+}
+
+.board-scroll::-webkit-scrollbar {
+  height: 8px;
+}
+
+.board-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.board-scroll::-webkit-scrollbar-thumb {
+  background: #d9dadc;
+  border-radius: 10px;
+}
+
+/* Motion */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in var(--transition-slow) var(--ease-apple-spring);
+}
+
+/* 顶栏单词轮播：30 秒进度条（HeaderWord.js 靠 key 换字重播） */
+@keyframes wd-word-tick {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.wd-word-tick {
+  transform-origin: left;
+  animation: wd-word-tick 30s linear both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wd-word-tick {
+    animation: none;
+  }
+}
+
+.animate-slide-in {
+  animation: slide-in-left var(--transition-slow) var(--ease-apple-spring);
+}
+
+.animate-slide-in-right {
+  animation: slide-in-right 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #eeeef0 25%, #e2e2e4 50%, #eeeef0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: var(--radius-md);
+}
+
+/* ── Apple 弹性物理动效层（Motion System）──────────────────
+   Dialog / Drawer / Toast / 菜单此前引用了一整套不存在的动画类
+   （animate-overlay-* / animate-toast-* / animate-rise-in /
+   drawer-* keyframes），这里一次性补齐并统一到 Apple 弹性曲线。
+   入场用 spring（过冲回弹），退场用 smooth（干净利落）。 */
+
+@keyframes overlay-scrim-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes overlay-scrim-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes overlay-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.955);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes overlay-panel-out {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(8px) scale(0.975);
+  }
+}
+
+@keyframes drawer-in-left {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes drawer-out-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes drawer-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes drawer-down {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes toast-out {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+}
+
+/* 列表项/内容块入场（支持组件侧 animationDelay 做 stagger；
+   fill-mode: backwards 保证延迟期间保持首帧不可见） */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes menu-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes menu-item-in {
+  from {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* 状态呼吸灯：在线绿点的外扩光晕 */
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(52, 199, 89, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 6px rgba(52, 199, 89, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(52, 199, 89, 0);
+  }
+}
+
+.animate-overlay-scrim-in {
+  animation: overlay-scrim-in var(--motion-base) var(--ease-apple-spring) both;
+}
+
+.animate-overlay-scrim-out {
+  animation: overlay-scrim-out 180ms var(--ease-apple-smooth) both;
+}
+
+.animate-overlay-panel-in {
+  animation: overlay-panel-in 320ms var(--ease-apple-spring) both;
+}
+
+.animate-overlay-panel-out {
+  animation: overlay-panel-out 180ms var(--ease-apple-smooth) both;
+}
+
+.animate-toast-in {
+  animation: toast-in 360ms var(--ease-apple-spring) both;
+}
+
+.animate-toast-out {
+  animation: toast-out 180ms var(--ease-apple-smooth) both;
+}
+
+.animate-rise-in {
+  animation: rise-in 420ms var(--ease-apple-spring) backwards;
+}
+
+.animate-fade-up {
+  animation: fade-up var(--motion-base) var(--ease-apple-spring) backwards;
+}
+
+.animate-slide-in-left {
+  animation: slide-in-left var(--transition-slow) var(--ease-apple-spring);
+}
+
+.animate-menu-slide-in {
+  animation: menu-slide-in 200ms var(--ease-apple-spring) both;
+}
+
+.animate-menu-item-in {
+  animation: menu-item-in 240ms var(--ease-apple-spring) backwards;
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 2.4s var(--ease-apple-smooth) infinite;
+}
+
+/* 页面级入场编排：路由切换时内容块自下而上浮起，逐块错峰。
+   fill backwards + 延迟让第 2 块之后依次入场；transform 只在
+   动画期间存在，结束值是 none，不会长期劫持 fixed 后代的包含块。 */
+.app-content > * {
+  animation: fade-up var(--motion-base) var(--ease-apple-spring) backwards;
+}
+
+.app-content > *:nth-child(2) {
+  animation-delay: 45ms;
+}
+.app-content > *:nth-child(3) {
+  animation-delay: 90ms;
+}
+.app-content > *:nth-child(4) {
+  animation-delay: 135ms;
+}
+.app-content > *:nth-child(5) {
+  animation-delay: 180ms;
+}
+.app-content > *:nth-child(n + 6) {
+  animation-delay: 220ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-content > *,
+  .animate-rise-in,
+  .animate-fade-up,
+  .animate-overlay-panel-in,
+  .animate-overlay-scrim-in,
+  .animate-toast-in,
+  .animate-menu-slide-in {
+    animation: none;
+  }
+}
+
+/* ── 材质系统（Materials）──────────────────────────────────
+   透光毛玻璃三档：chrome（侧栏/顶栏）、float（浮层/菜单）、
+   card（内容卡片）。全部依赖 body::before 的环境光取样，
+   并在 @supports 之外提供不透明回退。 */
+.material-glass {
+  background: rgba(255, 255, 255, 0.62);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+}
+
+.material-float {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    var(--shadow-float);
+}
+
+.material-card {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(20px) saturate(170%);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    var(--ambient-shadow);
+}
+
+/* 聊天输入框专属：悬浮在消息流之上，文字从背后滚过时呈现磨砂玻璃。
+   透明度取 glass 档（0.62），模糊取 float 档（24px）——既要透出内容，
+   又要保证输入文字的可读性。 */
+.material-composer {
+  background: rgba(255, 255, 255, 0.62);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    var(--shadow-float);
+}
+
+/* 输入框的环境磨砂带：铺在悬浮输入框背后（含下方 padding 那一小块），
+   顶部用 mask 渐隐，避免生硬的矩形边缘。pointer-events 穿透。 */
+.chat-frost-fade {
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  -webkit-mask-image: linear-gradient(to top, black 55%, transparent);
+  mask-image: linear-gradient(to top, black 55%, transparent);
+}
+
+@supports not (
+  (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+) {
+  .material-glass,
+  .material-float,
+  .material-composer,
+  .material-card {
+    background: #ffffff;
+  }
+}
+
+/* 卡片悬停物理回馈：上浮 + 投影加深 */
+.card-lift {
+  transition:
+    transform var(--motion-base) var(--ease-apple-spring),
+    box-shadow var(--motion-base) var(--ease-apple-spring);
+}
+
+.card-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -4px rgba(0, 0, 0, 0.08);
+}
+
+/* Grids */
+.grid-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--space-5);
+}
+
+.grid-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--space-5);
+}
+
+/* Safe-area padding for the sidebar footer (iOS home bar) */
+.sidebar-safe-bottom {
+  padding-bottom: max(var(--space-6), env(safe-area-inset-bottom));
+}
+
+@media (width < 768px) {
+  .app-shell[data-sidebar-collapsed='true'] {
+    --sidebar-width: 256px;
+  }
+
+  /* /chat 顶栏在手机上多一行（模式切换 + 面板开关），
+     否则这两组控件会把标题和右侧操作挤出屏幕。 */
+  .app-shell[data-route='chat'] {
+    --header-height: 96px;
+  }
+
+  .app-main {
+    margin-left: 0;
+  }
+
+  .app-content {
+    padding: var(--space-4);
+    /* Prevent content from hiding under iOS safe area at the bottom */
+    padding-bottom: max(var(--space-8), env(safe-area-inset-bottom));
+  }
+
+  .app-shell[data-route='chat'] .app-content,
+.app-shell[data-route='mail'] .app-content,
+  .app-shell[data-route='hermes-frame'] .app-content,
+  .app-shell[data-route='magpie'] .app-content,
+  .app-shell[data-route='opencode-frame'] .app-content,
+  .app-shell[data-route='wechat-frame'] .app-content,
+  .app-shell[data-route='sandbox-desktop'] .app-content,
+  .app-shell[data-route='terminal'] .app-content,
+  .app-shell[data-route='browser'] .app-content,
+  .app-shell[data-route='english'] .app-content {
+    padding: 0;
+    height: calc(100dvh - var(--header-height));
+  }
+}
+
+@media (max-width: 640px) {
+  .app-content {
+    padding: var(--space-2) var(--space-3);
+    padding-bottom: max(var(--space-8), env(safe-area-inset-bottom));
+  }
+
+  .app-shell[data-route='chat'] .app-content,
+.app-shell[data-route='mail'] .app-content,
+  .app-shell[data-route='hermes-frame'] .app-content,
+  .app-shell[data-route='magpie'] .app-content,
+  .app-shell[data-route='opencode-frame'] .app-content,
+  .app-shell[data-route='wechat-frame'] .app-content,
+  .app-shell[data-route='sandbox-desktop'] .app-content,
+  .app-shell[data-route='terminal'] .app-content,
+  .app-shell[data-route='browser'] .app-content {
+    padding: 0;
+  }
+
+  .page-header {
+    margin-bottom: var(--space-4);
+  }
+
+  .page-header h1 {
+    font-size: 1.25rem;
+  }
+
+  .page-header .subtitle {
+    font-size: 0.8125rem;
+  }
+}
+
+/* ── Markdown 渲染（Markdown.js 统一入口）──────────────────────────
+   表格、公式、代码块、引用、列表这些 AI 输出高频元素以前各自裸奔，
+   现在集中到这里。 */
+.markdown-prose {
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  /* 行高比正文默认的 1.6 宽一档：行内公式（分式、根号、上下标）
+     会把行盒撑高，1.7 时相邻行已经贴脸，公式整体放大后必须同步放宽。
+     1.8 只影响 Markdown 区，不牵动普通正文。 */
+  line-height: 1.8;
+}
+
+/* ── Hermes 流式回答动画 ─────────────────────────────────────
+   回答还在流式输出时，正文以流光（shimmer）方式扫过文字，
+   输出完成后恢复普通文本。刻意不做光标效果（用户不要 caret）。 */
+/* ── 流式输出动画：逐词显现 ─────────────────────────────────────
+   打字机（MessageBubble.js）负责匀速释放字符；这里负责观感。
+   逐词包裹由 lib/hermes/streamReveal.js 在 Markdown 解析后完成，
+   不破坏列表/表格/代码块语法。刻意不加 animation-fill-mode ——
+   浏览器节流动画时元素保持自然可见，不会出现「回复要刷新才显示」。 */
+@keyframes thinking-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.thinking-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--text-muted) 30%,
+    var(--text-primary) 50%,
+    var(--text-muted) 70%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: thinking-shimmer 2.2s linear infinite;
+}
+
+/* 逐词显现：流式输出里每个词从 透明+模糊(7px)+上浮 中「浮」出来 */
+@keyframes stream-word-in {
+  from {
+    opacity: 0;
+    filter: blur(7px);
+    transform: translateY(4px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+}
+
+.msg-streaming .stream-word {
+  display: inline-block;
+  animation: stream-word-in 620ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, filter, transform;
+}
+
+/* 流式文字平滑：亚像素抗锯齿，长段落生成时更接近原生质感 */
+.msg-streaming .markdown-prose {
+  text-rendering: optimizeLegibility;
+}
+
+.markdown-prose h1,
+.markdown-prose h2,
+.markdown-prose h3,
+.markdown-prose h4 {
+  margin-top: 1.6rem;
+  margin-bottom: 0.5rem;
+  line-height: 1.3;
+}
+
+.markdown-prose h1 {
+  font-size: 1.75rem;
+}
+.markdown-prose h2 {
+  font-size: 1.35rem;
+}
+.markdown-prose h3 {
+  font-size: 1.15rem;
+}
+.markdown-prose h4 {
+  font-size: 1.05rem;
+}
+
+.markdown-prose p {
+  margin: 0.75rem 0;
+}
+
+.markdown-prose ul,
+.markdown-prose ol {
+  margin: 0.6rem 0 0.6rem 1.3rem;
+}
+
+.markdown-prose li {
+  margin: 0.2rem 0;
+}
+
+.markdown-prose a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  text-underline-offset: 0.14em;
+}
+
+.markdown-prose blockquote {
+  margin: 1rem 0;
+  padding: 0.4rem 0.9rem;
+  border-left: 3px solid var(--accent);
+  color: var(--text-secondary);
+  background: var(--bg-tertiary);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.markdown-prose code {
+  font-family: var(--font-mono);
+  background: var(--bg-tertiary);
+  padding: 0.1rem 0.25rem;
+  border-radius: var(--radius-sm);
+}
+
+.markdown-prose pre {
+  margin: 0.9rem 0;
+  padding: 0.9rem;
+  overflow-x: auto;
+  border-radius: var(--radius-md);
+  background: var(--bg-tertiary);
+}
+
+.markdown-prose pre code {
+  background: transparent;
+  padding: 0;
+}
+
+.markdown-prose {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+/* ── 表格 ───────────────────────────────────────────────────────
+   Hermes 经常输出表格，而聊天区（尤其「问 Hermes」那条 21–24rem 的窄栏）
+   放不下。规则只有两条：
+     · 窄表铺满容器，宽表横向滚动，绝不把列挤成一两个字
+     · 单个单元格封顶，否则一个长 URL / 哈希就能把表撑到几千像素宽
+   外层 .md-table-scroll 承担滚动（由 ui/Markdown.js 渲染），
+   table 本身保持原生 display:table —— 列宽才按内容算。 */
+/* 没有包 .md-table-scroll 的场景（例如别处直接塞 table）至少保证能横滚，
+   但不再 white-space: nowrap —— 那个会让两列表格在窄栏里也拖出横滚条。 */
+.markdown-prose table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  margin: 0.9rem 0;
+}
+
+.markdown-prose th,
+.markdown-prose td {
+  border: 1px solid var(--border);
+  padding: 0.45rem 0.55rem;
+  text-align: left;
+  vertical-align: top;
+  max-width: 26rem;
+  overflow-wrap: anywhere;
+}
+
+.markdown-prose th {
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
+}
+
+/* 包在 .md-table-scroll 里的表格恢复原生 display:table，由外层容器负责滚动。
+   两条纪律缺一不可：
+   1. 选择器必须比 .markdown-prose table 更具体（多一个类）；
+   2. 必须写在 .markdown-prose table 之后。
+   否则同特异性规则按顺序后者胜，display:block 会把原生表格布局再次打掉，
+   列宽按内容算不准，窄栏里就是「一坨竖线」。 */
+.markdown-prose .md-table-scroll {
+  margin: 0.9rem 0;
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  min-width: 0;
+}
+
+.markdown-prose .md-table-scroll > table {
+  display: table;
+  width: max-content;
+  min-width: 100%;
+  max-width: none;
+  overflow: visible;
+  border-collapse: collapse;
+  font-size: 0.86em;
+  line-height: 1.5;
+}
+
+.markdown-prose .md-table-scroll th,
+.markdown-prose .md-table-scroll td {
+  padding: 0.4rem 0.65rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  max-width: 26rem;
+  overflow-wrap: anywhere;
+}
+
+.markdown-prose .md-table-scroll th {
+  background: var(--surface-container-high);
+  color: var(--text-secondary);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.markdown-prose .md-table-scroll tr:last-child td {
+  border-bottom: none;
+}
+
+.markdown-prose .md-table-scroll th:last-child,
+.markdown-prose .md-table-scroll td:last-child {
+  border-right: none;
+}
+
+/* ── 数学公式（KaTeX）────────────────────────────────────────────
+   讲题类回答的观感，八成取决于公式块周围的留白，而不是公式本身。
+   参照 ChatGPT 的比例来排：
+     · 块级公式上下各留两行多正文（2.6em）。推导一行一步时，
+       相邻公式与段落之间有明显的呼吸，不会挤成一坨；
+     · 块级公式水平居中（以前是左对齐铺满整行，看着像代码块）；
+     · 长公式仍然可以横滚 —— 用 width:fit-content + margin-inline:auto，
+       超宽时 auto 归零、从左侧开始滚，不会把公式左端切掉；
+     · 行内公式比正文大一号，中文正文里不至于比汉字还小。
+   渲染失败只标红，不吞掉整条回答。 */
+/* 字号：比 KaTeX 默认的 1.21em 再大一档（0.95rem 正文下约 19.8px），
+   讲题时公式比正文有明显的视觉重量。
+
+   注意：这里只负责「整体缩放」。分式内部的分母/分子字号、行盒、间距
+   全部由 KaTeX 自己的 CSS 控制，不要再往 `.mfrac` 里塞 line-height
+   之类的补丁——那会破坏 vlist 的定位。
+
+   真正踩过的坑：HTML 是 rehype-katex 依赖的 KaTeX 0.16.x 生成的
+   （`sizing reset-size6 size3`），而 `import 'katex/dist/katex.css'`
+   曾经解析到 @milkdown 提上来的 KaTeX 0.19（只认 `katex-sizing`）。
+   两套类名对不上 → 分子/分母缩号规则失效，全尺寸文字硬挤进分式，
+   表现为「数字和分数线粘在一起」，且怎么改 font-size 都救不回来。
+   package.json 里把 katex 钉在 0.16.47，和 rehype-katex 对齐。 */
+.markdown-prose .katex {
+  font-size: 1.3em;
+  line-height: 1.2;
+}
+
+/* 上下各留 0.75em 的内边距，不是为了好看，是为了不被裁。
+   KaTeX 用「高度 0 + top 偏移」的内联块画字形，分式、根号、上下标的
+   实际笔画会溢出到行盒外面；一旦容器开了 overflow-x:auto，浏览器就把
+   overflow-y 也算成滚动/裁切（两个轴不能一个 visible 一个 auto），
+   于是最上面那层次方会被切掉半个。内边距是唯一能同时保留横滚和完整
+   字形的办法：字画在 padding 区域里，裁切线退到 padding 外沿。
+   视觉间距 1.75 + 0.85 ≈ 2.6em，比正文段落更松。 */
+.markdown-prose .katex-display {
+  /* 公式变大后，块级公式周围的呼吸也放宽一档；padding 按 em 随字号
+     自动缩放，继续负责给分式/根号的笔画留出不被裁切的余量。 */
+  margin: 1.75em 0;
+  padding: 0.85em 0;
+  /* 默认不建滚动容器：只有真正超宽的公式（Markdown.js 量过之后加
+     .md-math-wide）才需要横滚。一个几百公式的会话里，每个公式都开
+     overflow-x:auto 会平白多出几百个嵌套滚动层，滚动时合成器要逐个
+     处理，公式就会「拖动完才出现」。 */
+  overflow: visible;
+}
+
+/* 真的超宽时才允许横向滚动；纵向 hidden 与 auto 成对出现，
+   避免两个轴一个 visible 一个 auto 时把分式的笔画裁掉。 */
+.markdown-prose .katex-display.md-math-wide {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.markdown-prose .katex-display > .katex {
+  display: block;
+  width: fit-content;
+  min-width: 0;
+  margin-inline: auto;
+  text-align: initial;
+}
+
+/* 细滚动条，避免一条粗灰杠把公式压得像出错 */
+.markdown-prose .katex-display::-webkit-scrollbar {
+  height: 4px;
+}
+
+.markdown-prose .katex-display::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--text-muted) 45%, transparent);
+  border-radius: 2px;
+}
+
+.markdown-prose .katex-error {
+  color: var(--error-strong);
+}
+
+/* Milkdown editor */
+.milkdown-container {
+  min-height: 400px;
+}
+
+.milkdown-container .milkdown {
+  outline: none;
+}
+
+.milkdown-container .milkdown .ProseMirror {
+  outline: none;
+  min-height: 400px;
+  padding: 0.5rem;
+}
+
+/* Read-only preview variant: no forced height so short notes collapse. */
+.milkdown-container.milkdown-compact {
+  min-height: 0;
+}
+
+.milkdown-container.milkdown-compact .milkdown .ProseMirror {
+  min-height: 0;
+  padding: 0;
+}
+
+/* 云谷课表科目色 ------------------------------------------------------------
+   --subject-color 由 app/yungu/page.js 注入（取 schedule.json 里每门课的
+   color 字段，也就是云谷课堂自己的官方科目色）。
+
+   整体按「淡彩」处理：格子底只掺 15% 原色做粉彩底，文字用 58% 原色压深，
+   既看得出是哪门课，又不会把整张课表变成一排高饱和色块。圆点和「正在上课」
+   横幅面积小，颜色留得稍重一些，否则远看分不出科目。 */
+.subject-chip {
+  background: color-mix(in srgb, var(--subject-color) 15%, #ffffff);
+  color: color-mix(in srgb, var(--subject-color) 58%, #1a1a1a);
+}
+
+.subject-dot {
+  background: color-mix(in srgb, var(--subject-color) 82%, #ffffff);
+}
+
+.subject-accent {
+  color: color-mix(in srgb, var(--subject-color) 58%, #1a1a1a);
+}
+
+.subject-accent-bg {
+  background: color-mix(in srgb, var(--subject-color) 72%, #ffffff);
+}
+
+.subject-border {
+  border-color: color-mix(in srgb, var(--subject-color) 42%, #ffffff);
+}
+
+/* ============================================================
+   CRT / terminal mode — scoped to the /chat frame (.crt-shell)
+   Scanlines + phosphor glow + grid + vignette + boot flicker.
+   ============================================================ */
+
+.crt-shell {
+  position: relative;
+  isolation: isolate;
+  --crt-grid: color-mix(in srgb, var(--accent) 7%, transparent);
+  --crt-glow: color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+/* Blueprint grid on the conversation surface */
+.crt-shell [data-layout='chat-frame'] > .flex-1,
+.crt-shell .crt-grid {
+  background-image:
+    linear-gradient(var(--crt-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--crt-grid) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Scanlines + RGB grille — overlay above everything, never intercepts input */
+.crt-shell::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.22) 0px,
+      rgba(0, 0, 0, 0.22) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 0, 80, 0.015) 0px,
+      rgba(0, 255, 160, 0.015) 1px,
+      rgba(80, 0, 255, 0.015) 2px,
+      transparent 3px
+    );
+  opacity: 0.55;
+}
+
+/* Vignette + slow flicker */
+.crt-shell::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 91;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 58%,
+    rgba(0, 0, 0, 0.32) 100%
+  );
+  animation: crt-flicker 4.2s infinite steps(1);
+}
+
+@keyframes crt-flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  7% {
+    opacity: 0.94;
+  }
+  8% {
+    opacity: 1;
+  }
+  39% {
+    opacity: 0.97;
+  }
+  40% {
+    opacity: 1;
+  }
+  73% {
+    opacity: 0.95;
+  }
+  74% {
+    opacity: 1;
+  }
+}
+
+/* Phosphor glow on headings and active chrome */
+.crt-shell h1,
+.crt-shell h2,
+.crt-shell .crt-glow {
+  text-shadow:
+    0 0 6px var(--crt-glow),
+    0 0 24px color-mix(in srgb, var(--accent) 14%, transparent);
+}
+
+/* Dock + toolbars: hard terminal rules instead of soft borders */
+.crt-shell [data-layout='chat-toolbar'],
+.crt-shell section {
+  border-color: color-mix(in srgb, var(--accent) 22%, var(--border));
+}
+
+/* Selection matches the phosphor */
+.crt-shell ::selection {
+  background: color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crt-shell::after {
+    animation: none;
+  }
+}
+
+/* ── 代码块（语言标签 + 复制） ────────────────────────────────────
+   所有围栏代码都走 components/ui/CodeBlock.js；这里只负责外观。
+   语言标签用弱化色，复制按钮悬停才明显，避免聊天区出现太多图标。 */
+.markdown-prose .md-code {
+  margin: 0.9rem 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--surface-container-lowest);
+}
+
+.markdown-prose .md-code-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.35rem 0.6rem 0.35rem 0.85rem;
+  background: var(--surface-container);
+  border-bottom: 1px solid var(--border);
+}
+
+.markdown-prose .md-code-lang {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.02em;
+  color: var(--text-tertiary);
+  text-transform: none;
+}
+
+.markdown-prose .md-code-copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  transition:
+    background 120ms ease,
+    color 120ms ease;
+}
+
+.markdown-prose .md-code-copy:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+/* 覆盖上面 .markdown-prose pre 的通用样式（外层已经负责留白和圆角） */
+.markdown-prose .md-code-body {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  background: transparent;
+  border-radius: 0;
+  overflow-x: auto;
+}
+
+.markdown-prose .md-code-body code {
+  background: transparent;
+  padding: 0;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  line-height: 1.65;
+  white-space: pre;
+}
+
+/* ── 讲题图表（```plot） ──────────────────────────────────────────
+   交互式函数图：滑块、缩放、图例显隐、全屏。颜色全部取设计令牌，
+   所以 classic / chatgpt / claude / crt 主题下都不会突兀。 */
+.wd-plot {
+  margin: 1rem 0;
+  padding: 0.75rem 0.85rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-container-lowest);
+}
+
+.wd-plot-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.wd-plot-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.55rem;
+  min-width: 0;
+}
+
+.wd-plot-title {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.wd-plot-hint {
+  font-size: 0.68rem;
+  color: var(--text-tertiary);
+}
+
+.wd-plot-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+  flex-shrink: 0;
+}
+
+.wd-plot-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.3rem;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition:
+    background 120ms ease,
+    color 120ms ease;
+}
+
+.wd-plot-btn:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.wd-plot-canvas {
+  position: relative;
+  width: 100%;
+  margin-top: 0.35rem;
+}
+
+.wd-plot-chart {
+  width: 100%;
+  /* 拖动/缩放时 SVG 每帧都要整块重绘。Safari / WebKit 在局部重绘 SVG
+     时偶尔只刷新被标记的区域，旧曲线的瓦片留在原地，形成上下两套坐标
+     的「残影」。paint containment 让浏览器把这块当成独立绘制层，内容
+     变化时整块失效，不会留下上一帧的半张图。 */
+  contain: layout paint;
+}
+
+.wd-plot-canvas svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  /* 让 SVG 独立成一个合成层；Safari 对未提升的 SVG 做局部重绘时容易
+     留下上一帧的瓦片（拖动后上下两套坐标的残影）。 */
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  /* 提示合成器：内容会频繁变化，不要缓存渲染结果。 */
+  will-change: contents;
+  /* SVG 里大量 tick 文本每帧都在变，optimizeLegibility 会触发字形缓存，
+     在 WebKit 下容易只换文字不刷新位置；图表里用 auto 更稳。 */
+  text-rendering: auto;
+}
+
+/* 悬停十字线 + 读数；纯展示层，不拦截缩放/拖动 */
+.wd-plot-crosshair {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  background: color-mix(in srgb, var(--text-primary) 26%, transparent);
+}
+
+.wd-plot-crosshair.is-v {
+  top: 0;
+  bottom: 0;
+  width: 1px;
+}
+
+.wd-plot-crosshair.is-h {
+  left: 0;
+  right: 0;
+  height: 1px;
+}
+
+.wd-plot-hover-dot {
+  position: absolute;
+  z-index: 3;
+  width: 9px;
+  height: 9px;
+  margin: -4.5px 0 0 -4.5px;
+  border: 2px solid var(--surface-container-lowest);
+  border-radius: 999px;
+  background: var(--primary);
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+}
+
+.wd-plot-hover-dot.is-snapped {
+  width: 11px;
+  height: 11px;
+  margin: -5.5px 0 0 -5.5px;
+  background: #ff9500;
+}
+
+.wd-plot-tooltip {
+  position: absolute;
+  z-index: 4;
+  transform: translate(12px, calc(-100% - 6px));
+  padding: 3px 7px;
+  border-radius: 7px;
+  background: rgba(29, 29, 31, 0.92);
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+}
+
+.wd-plot-tooltip.is-snapped {
+  background: #ff9500;
+}
+
+/* function-plot 内联写死了黑色坐标轴，这里按主题接管。
+   线宽比库默认值再粗一档：投影和手机上都更清楚。 */
+.wd-plot .axis path,
+.wd-plot .axis line {
+  stroke: var(--outline-variant) !important;
+  stroke-width: 1.3 !important;
+  opacity: 0.9 !important;
+}
+
+.wd-plot .axis text,
+.wd-plot .top-right-legend,
+.wd-plot text {
+  fill: var(--text-tertiary) !important;
+  font-weight: 500 !important;
+}
+
+.wd-plot .fn-text {
+  font-weight: 600 !important;
+}
+
+/* function-plot 自带的 tip 会和我们的悬停读数重复；统一用自定义读数层 */
+.wd-plot .tip,
+.wd-plot .top-right-legend {
+  display: none !important;
+}
+
+.wd-plot .grid line {
+  stroke: var(--outline-variant) !important;
+  opacity: 0.4 !important;
+}
+
+/* function-plot 把网格线画在 .tick line 上（不是 .grid） */
+.wd-plot .tick line {
+  stroke: var(--outline-variant) !important;
+  stroke-width: 1.1 !important;
+  opacity: 0.45 !important;
+}
+
+.wd-plot .grid path {
+  stroke: none !important;
+}
+
+.wd-plot-loading {
+  margin: 0.4rem 0 0;
+  font-size: 0.75rem;
+  color: var(--text-tertiary);
+}
+
+.wd-plot-error {
+  margin: 0.4rem 0 0;
+  font-size: 0.75rem;
+  color: var(--on-error-container);
+}
+
+.wd-plot.is-error {
+  border-color: color-mix(in srgb, var(--error) 35%, var(--border));
+}
+
+.markdown-prose .wd-plot-source {
+  margin: 0.5rem 0 0;
+  padding: 0.6rem 0.75rem;
+  overflow-x: auto;
+  border-radius: var(--radius-sm);
+  background: var(--surface-container);
+  font-size: 0.75rem;
+}
+
+.wd-plot-params {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 0.45rem 0.9rem;
+  margin-top: 0.55rem;
+}
+
+.wd-plot-param {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+  font-size: 0.74rem;
+  color: var(--text-secondary);
+}
+
+.wd-plot-param-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.wd-plot-param-label b {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.wd-plot-param input[type='range'] {
+  width: 100%;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.wd-plot-param input[type='range']:focus {
+  outline: none;
+}
+
+.wd-plot-param input[type='range']:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 999px;
+}
+
+.wd-plot-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.4rem;
+  margin: 0.4rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wd-plot-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  max-width: 100%;
+  padding: 0.15rem 0.35rem;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+
+.wd-plot-legend-item:hover {
+  background: var(--bg-hover);
+}
+
+.wd-plot-legend-item.is-off {
+  opacity: 0.45;
+}
+
+.wd-plot-swatch {
+  display: inline-block;
+  width: 14px;
+  height: 3px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.wd-plot-legend-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+}
+
+.wd-plot.is-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  margin: 0;
+  padding: 1rem 1.25rem 1.25rem;
+  border-radius: 0;
+  border: 0;
+  background: var(--bg-primary);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.wd-plot.is-fullscreen .wd-plot-canvas {
+  flex: 0 0 auto;
+}
+
+/* ── 教学示意图（```diagram） ─────────────────────────────────────
+   几何图 / 流程图 / 统计图共用一套 SVG 渲染器。线条和文字用 currentColor
+   继承主题，节点和色块用固定调色板；不依赖额外图表库。 */
+.wd-diagram {
+  margin: 1rem 0;
+  padding: 0.75rem 0.85rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-container-lowest);
+}
+
+.wd-diagram-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.wd-diagram-title {
+  min-width: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.wd-diagram-hint {
+  flex-shrink: 0;
+  font-size: 0.68rem;
+  color: var(--text-tertiary);
+}
+
+.wd-diagram-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: var(--text-secondary);
+  overflow: visible;
+}
+
+.wd-diagram.is-error {
+  border-color: color-mix(in srgb, var(--error) 35%, var(--border));
+}
+
+.wd-diagram-error {
+  margin: 0.25rem 0;
+  font-size: 0.75rem;
+  color: var(--on-error-container);
+}
+
+.markdown-prose .wd-diagram-source {
+  margin: 0.5rem 0 0;
+  padding: 0.6rem 0.75rem;
+  overflow-x: auto;
+  border-radius: var(--radius-sm);
+  background: var(--surface-container);
+  font-size: 0.75rem;
+}
+
+/* 手机上 800 宽的 SVG 直接缩到 390 会让坐标文字小到看不清；
+   窄屏保留一个最小宽度，让卡片横向滚动，而不是整体缩小。 */
+@media (max-width: 640px) {
+  .wd-diagram {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .wd-diagram-svg {
+    min-width: 600px;
+  }
+}
+
+.wd-diagram-actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.wd-diagram-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.28rem;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition:
+    background 120ms ease,
+    color 120ms ease;
+}
+
+.wd-diagram-btn:hover:not(:disabled) {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.wd-diagram-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.wd-diagram-legend-item:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.wd-diagram-stepbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+  margin-top: 0.35rem;
+  padding-top: 0.45rem;
+  border-top: 1px solid var(--border);
+}
+
+.wd-diagram-stepnav {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.wd-diagram-stepcount {
+  font-size: 0.72rem;
+  color: var(--text-tertiary);
+  white-space: nowrap;
+}
+
+.wd-diagram-stepcopy {
+  flex: 1 1 260px;
+  min-width: 0;
+  font-size: 0.78rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.wd-diagram-stepcopy strong {
+  display: block;
+  margin-bottom: 0.1rem;
+  color: var(--text-primary);
+}
+
+.wd-diagram-stepcopy p {
+  margin: 0;
+}
+
+.wd-diagram.is-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 1rem 1.25rem 1.25rem;
+  overflow-y: auto;
+  border: 0;
+  border-radius: 0;
+  background: var(--bg-primary);
+}
+
+.wd-diagram.is-fullscreen .wd-diagram-svg {
+  min-width: 0;
+  max-height: calc(100vh - 150px);
+}
+
+@media (max-width: 640px) {
+  .wd-diagram.is-fullscreen {
+    padding: 0.75rem 0.75rem 1rem;
+  }
+
+  .wd-diagram.is-fullscreen .wd-diagram-svg {
+    min-width: 600px;
+    max-height: none;
+  }
+}
+
+/* ── 手机竖屏专项 ─────────────────────────────────────────────
+   只在 <768px 生效；桌面端不受影响。 */
+@media (max-width: 767px) {
+  /* iOS 聚焦字号小于 16px 的输入框会自动放大整页。用 max() 保底，
+     显式更大的字号保持原样。 */
+  @supports (-webkit-touch-callout: none) {
+    input:not([type='checkbox'], [type='radio'], [type='range']),
+    textarea,
+    select {
+      font-size: max(16px, 1em);
+    }
+  }
+
+  /* 横向滚动条：保留滑动、隐藏滚动条本体，避免在触屏上占一行高度。 */
+  .h-scroll {
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+  }
+
+  .h-scroll::-webkit-scrollbar {
+    display: none;
+  }
+
+  .h-scroll > * {
+    scroll-snap-align: start;
+  }
+
+  /* 窄屏收紧面板内边距，一屏能多放一行内容。 */
+  .hud-panel {
+    padding: 1rem;
+  }
+
+  /* 固定顶栏会盖住聚焦元素，滚动时预留顶栏高度。 */
+  html {
+    scroll-padding-top: calc(var(--header-height) + var(--chrome-top, 0px));
+  }
+}
+
+/* 触屏顶栏按钮统一到 44px 命中区（WCAG 2.5.5）。只在粗指针设备生效，
+   不改变桌面端的 36px 紧凑样式。 */
+@media (pointer: coarse) and (max-width: 767px) {
+  /* 只放图标按钮（带 aria-label）；文字型 tab 保持 36px 高度。 */
+  [data-shell='header'] button[aria-label] {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}

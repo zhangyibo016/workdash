@@ -1,0 +1,13 @@
+{
+  "name": "wd-collector-deps",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Packages the hot-mounted side services (services/ft-lab) require at runtime but that the Next server graph never imports. They land in the image at /node_modules, which is the last directory Node searches for a file under /app. Keep in sync with scripts/check-runtime-requires.mjs.",
+  "dependencies": {
+    "@mozilla/readability": "^0.6.0",
+    "cheerio": "^1.2.0",
+    "jsdom": "^30.1.2",
+    "turndown": "^7.2.4"
+  },
+  "packageManager": "pnpm@10.33.0"
+}

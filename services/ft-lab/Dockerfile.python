@@ -1,0 +1,15 @@
+FROM python:3.12-slim
+
+ENV PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PIP_DEFAULT_TIMEOUT=25 \
+    HF_HOME=/ft/models/.cache
+
+# 分层：torch 与其余依赖拆开，某层卡死重跑不丢已完成的层
+RUN pip install --retries 3 --index-url https://download.pytorch.org/whl/cpu torch
+RUN pip install --retries 3 -i https://pypi.tuna.tsinghua.edu.cn/simple/ \
+       transformers peft datasets accelerate psycopg2-binary sentencepiece protobuf
+
+# 代码不装镜像：services/ft-lab 整目录 bind-mount，改脚本 restart 即生效（mail-bridge 同款）
+WORKDIR /work
+CMD ["python", "train_worker.py"]

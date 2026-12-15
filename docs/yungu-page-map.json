@@ -1,0 +1,3468 @@
+[
+ {
+  "domain": "ai.yungu.org",
+  "method": "GET",
+  "path": "/agent-max/api/saas-proxy/task.yungu.org/api/currentUser",
+  "pages": [
+   "互动抢答 ai.yungu.org"
+  ],
+  "query": "",
+  "keys": "{name,enName,avatar,userId,identify,identifies,currentIdentity,childrenInfoList,currentChildId,currentChildName,identityShowName,studentNo,phoneNumber,sex,email,grade}",
+  "status": "True"
+ },
+ {
+  "domain": "ai.yungu.org",
+  "method": "POST",
+  "path": "/agent-max/api/saas-proxy/task.yungu.org/api/quiz/list",
+  "pages": [
+   "互动抢答 ai.yungu.org"
+  ],
+  "query": "",
+  "keys": "{pageSize,pageNum,total,data}",
+  "status": "True"
+ },
+ {
+  "domain": "evaluation.yungu.org",
+  "method": "GET",
+  "path": "/api/all/semester",
+  "pages": [
+   "综合评价/成长画像"
+  ],
+  "query": "",
+  "keys": "[{id,schoolYearId,name,ename,semesterId,semesterName,officialSemesterName,semesterAliasName,semesterEnName,semesterAliasEnName,ifCurrentSemester,stageList,growthAimId}]",
+  "status": "True"
+ },
+ {
+  "domain": "evaluation.yungu.org",
+  "method": "GET",
+  "path": "/api/card_list",
+  "pages": [
+   "综合评价/成长画像"
+  ],
+  "query": "pageNo=1&pageSize=1000",
+  "keys": "{stage,pageNo,identity,pageSize,list,totalCount,isPower,ifAdmin}",
+  "status": "True"
+ },
+ {
+  "domain": "evaluation.yungu.org",
+  "method": "GET",
+  "path": "/api/currentUser",
+  "pages": [
+   "综合评价/素养进展",
+   "荣誉 evaluation.yungu.org"
+  ],
+  "query": "",
+  "keys": "{name,avatar,userId,notifyCount,identify,currentIdentity,childrenInfoList,currentChildId,currentChildName,identityShowName,studentNo,phoneNumber,sex,email,reviewAimPower,ifDefenceWhiteList,ifMTCWhiteList,literacyPermissions,ifAIFeedbackWhite,gradeId,groupId,groupName}",
+  "status": "True"
+ },
+ {
+  "domain": "evaluation.yungu.org",
+  "method": "GET",
+  "path": "/api/current_user",
+  "pages": [
+   "综合评价/成长画像"
+  ],
+  "query": "",
+  "keys": "{name,avatar,userId,notifyCount,identify,currentIdentity,childrenInfoList,currentChildId,currentChildName,identityShowName,studentNo,phoneNumber,sex,email,reviewAimPower,ifDefenceWhiteList,ifMTCWhiteList,literacyPermissions,ifAIFeedbackWhite,gradeId,groupId,groupName}",
+  "status": "True"
+ },
+ {
+  "domain": "evaluation.yungu.org",
+  "method": "GET",
+  "path": "/api/defence/defencePlanList",
+  "pages": [
+   "综合评价/素养答辩"
+  ],
+  "query": "",
+  "keys": "[]",
+  "status": "True"
+ },
+ {
+  "domain": "evaluation.yungu.org",
+  "method": "GET",
+  "path": "/api/evaluation/criterion/list",
+  "pages": [
+   "evaluation.yungu.org",
+   "荣誉 evaluation.yungu.org"
+  ],
+  "query": "",
+  "keys": "[{id,name,remark}]",
+  "status": "True"
+ },
+ {
+  "domain": "evaluation.yungu.org",
+  "method": "GET",
+  "path": "/api/evaluation/getTemplateByCourseIdAndSemesterId",
+  "pages": [
+   "评价子域/素养成绩单"
+  ],
+  "query": "semesterId=12&courseId=187",
+  "keys": "{id,name,ename,semesterId,semesterName,schoolYearId,suitableStageList,suitableStageName,suitableScope,suitableGradeList,subjectScope,suitableSubjectList,suitableCourseInfoList,bScore,scoreEvaluationCriterionId,externalType,evaluationCriterionName,evaluationCriterionItemResponseModels,externalCriterionList,bHabit,habitE",
+  "status": "True"
+ },
+ {
+  "domain": "evaluation.yungu.org",
+  "method": "GET",
+  "path": "/api/evaluation/scheme/ifViewPermissions",
+  "pages": [
+   "评价子域/素养成绩单"
+  ],
+  "query": "semesterId=12&courseId=187",
+  "keys": "number",
+  "status": "True"
+ },
+ {
+  "domain": "evaluation.yungu.org",
+  "method": "GET",
+  "path": "/api/evidence/permissions",
+  "pages": [
+   "综合评价/素养进展"
+  ],
+  "query": "studentId=100000000001",
+  "keys": "boolean",
+  "status": "True"
+ },
+ {
+  "domain": "evaluation.yungu.org",
+  "method": "GET",
+  "path": "/api/getEvaluation",
+  "pages": [
+   "评价子域/素养成绩单"
+  ],
+  "query": "semesterId=12&courseId=187",
+  "keys": "null",
+  "status": "True"
+ },
+ {
+  "domain": "evaluation.yungu.org",
+  "method": "GET",
+  "path": "/api/getEvaluationFrame",
+  "pages": [
+   "评价子域/素养成绩单"
+  ],
+  "query": "courseId=187&semesterId=12&groupIds=",
+  "keys": "{id,createTime,modifyTime,courseId,semesterId,bWeights,bScore,bHabit,evaluationCriterionId,totalScore,evaluationCategoryResponses}",
+  "status": "True"
+ },
+ {
+  "domain": "evaluation.yungu.org",
+  "method": "GET",
+  "path": "/api/honor/applyHonorActivityList",
+  "pages": [
+   "evaluation.yungu.org",
+   "荣誉 evaluation.yungu.org"
+  ],
+  "query": "",
+  "keys": "[{activityApplyId,activityApplyName,activityApplyEName,studyStage,studyStageName,studyStageEnName,status,statusName,startTime,endTime,type,typeName,managerIds,notes,standard,awardTime,semesterId,applyMinCount,applyMaxCount}]",
+  "status": "True"
+ },
+ {
+  "domain": "evaluation.yungu.org",
+  "method": "GET",
+  "path": "/api/ifLockScore",
+  "pages": [
+   "评价子域/素养成绩单"
+  ],
+  "query": "courseId=187",
+  "keys": "boolean",
+  "status": "True"
+ },
+ {
+  "domain": "evaluation.yungu.org",
+  "method": "GET",
+  "path": "/api/indicator/listEvidence",
+  "pages": [
+   "综合评价/素养进展"
+  ],
+  "query": "pageNum=1&pageSize=10&role=student",
+  "keys": "{pageSize,pageNum,total,data}",
+  "status": "True"
+ },
+ {
+  "domain": "evaluation.yungu.org",
+  "method": "GET",
+  "path": "/api/indicator/listIndicator",
+  "pages": [
+   "综合评价/素养进展"
+  ],
+  "query": "ifCompulsory=true&ifElective=true",
+  "keys": "[{id,name,ename,description,descriptionEn,progress,levelName,color,remark,level,sort,enable,ifDisabled,status,earnedNum,earningNum,notStartNum,bizTypeCode,typeCode,subjectId,subjectIdList,parentId}]",
+  "status": "True"
+ },
+ {
+  "domain": "evaluation.yungu.org",
+  "method": "GET",
+  "path": "/api/portrait/createPermission",
+  "pages": [
+   "综合评价/成长画像"
+  ],
+  "query": "",
+  "keys": "{isPower,canCreatePortrait}",
+  "status": "True"
+ },
+ {
+  "domain": "evaluation.yungu.org",
+  "method": "GET",
+  "path": "/api/power/stageList",
+  "pages": [
+   "综合评价/成长画像"
+  ],
+  "query": "",
+  "keys": "[{stageId,stage,stageName,stageEname,subjectList,sort}]",
+  "status": "True"
+ },
+ {
+  "domain": "evaluation.yungu.org",
+  "method": "GET",
+  "path": "/api/selectGroupInfo",
+  "pages": [
+   "评价子域/素养成绩单"
+  ],
+  "query": "semesterId=12&courseId=187",
+  "keys": "[]",
+  "status": "True"
+ },
+ {
+  "domain": "evaluation.yungu.org",
+  "method": "GET",
+  "path": "/api/selectSemesterBySchoolId",
+  "pages": [
+   "评价子域/素养成绩单"
+  ],
+  "query": "schoolYearId=6",
+  "keys": "[{id,yearId,schName,schEname,semId,semName,semEname,ifCurrentSemester,ifHistorySemester,eduGroupCompanyId,schoolId,startTime,endTime}]",
+  "status": "True"
+ },
+ {
+  "domain": "evaluation.yungu.org",
+  "method": "GET",
+  "path": "/task/api/enrolmentPlan/findScoreReportList",
+  "pages": [
+   "综合评价/素养成绩单"
+  ],
+  "query": "studentUserId=100000000001",
+  "keys": "[]",
+  "status": "True"
+ },
+ {
+  "domain": "leave.yungu.org",
+  "method": "POST",
+  "path": "/api/alarm",
+  "pages": [
+   "成长记录-统计导出"
+  ],
+  "query": "",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "newphoto.yungu.org",
+  "method": "GET",
+  "path": "/api/photo/currentUser",
+  "pages": [
+   "相册"
+  ],
+  "query": "",
+  "keys": "{ifLogin,status,msg,data}",
+  "status": "200"
+ },
+ {
+  "domain": "newphoto.yungu.org",
+  "method": "GET",
+  "path": "/api/photo/getOfficialTagList",
+  "pages": [
+   "相册"
+  ],
+  "query": "",
+  "keys": "{ifLogin,status,msg,data}",
+  "status": "200"
+ },
+ {
+  "domain": "newphoto.yungu.org",
+  "method": "POST",
+  "path": "/api/photo/searchAlbumList",
+  "pages": [
+   "相册"
+  ],
+  "query": "",
+  "keys": "{ifLogin,status,msg,data}",
+  "status": "200"
+ },
+ {
+  "domain": "newphoto.yungu.org",
+  "method": "GET",
+  "path": "/api/photo/selectClass",
+  "pages": [
+   "相册"
+  ],
+  "query": "",
+  "keys": "{ifLogin,status,msg,data}",
+  "status": "200"
+ },
+ {
+  "domain": "profile.yungu.org",
+  "method": "GET",
+  "path": "/api/activities/all/semester",
+  "pages": [
+   "校内外活动 profile.yungu.org"
+  ],
+  "query": "",
+  "keys": "[{id,schoolYearId,name,ename,semesterId,semesterName,semesterAliasName,semesterEnName,semesterAliasEnName,semesterStart,ifCurrentSemester}]",
+  "status": "True"
+ },
+ {
+  "domain": "profile.yungu.org",
+  "method": "GET",
+  "path": "/api/activity-v2/activities",
+  "pages": [
+   "校内外活动 profile.yungu.org"
+  ],
+  "query": "view=square&page=1&pageSize=3&sort=latest",
+  "keys": "{page,pageSize,total,items}",
+  "status": "True"
+ },
+ {
+  "domain": "profile.yungu.org",
+  "method": "GET",
+  "path": "/api/activity-v2/declarations",
+  "pages": [
+   "校内外活动 profile.yungu.org"
+  ],
+  "query": "page=1&pageSize=100",
+  "keys": "{page,pageSize,total,items}",
+  "status": "True"
+ },
+ {
+  "domain": "profile.yungu.org",
+  "method": "GET",
+  "path": "/api/activity-v2/results/mine",
+  "pages": [
+   "校内外活动 profile.yungu.org"
+  ],
+  "query": "page=1&pageSize=100",
+  "keys": "[]",
+  "status": "True"
+ },
+ {
+  "domain": "profile.yungu.org",
+  "method": "GET",
+  "path": "/api/activity-v2/types",
+  "pages": [
+   "校内外活动 profile.yungu.org"
+  ],
+  "query": "page=1&pageSize=100",
+  "keys": "[{id,parentConfigId,configKind,typeCode,typeName,typeNameEn,stageScope,resultUnit,resultStep,resultValueMode,statisticsMode,statisticsKey,configJson,configVersion,status,eduGroupcompanyId}]",
+  "status": "True"
+ },
+ {
+  "domain": "profile.yungu.org",
+  "method": "GET",
+  "path": "/api/currentUser",
+  "pages": [
+   "校内外活动 profile.yungu.org"
+  ],
+  "query": "",
+  "keys": "{name,avatar,userId,identifies,currentIdentity,currentChildId,currentChildName,identityShowName,studentNo,phoneNumber,stageList,academicGrowth,searchStudentNameGradeId,eduGroupCompanyId,schoolId}",
+  "status": "True"
+ },
+ {
+  "domain": "px.effirst.com",
+  "method": "GET",
+  "path": "/api/v1/jconfig",
+  "pages": [
+   "好习惯与服务登记",
+   "家长详情页"
+  ],
+  "query": "wpk-header=app%3Ddta_1_159782153%26tm%3D1792054516%26ud%3DREDACTED%26sver%3D1.2.9%26sign%3DREDACTED",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "px.effirst.com",
+  "method": "POST",
+  "path": "/api/v1/jssdk/upload",
+  "pages": [
+   "好习惯与服务登记",
+   "家长详情页",
+   "综合评价/成长画像"
+  ],
+  "query": "wpk-header=app%3Ddta_1_159782153%26cp%3Dnone%26de%3D4%26seq%3D17920545178054%26tm%3D1792054517%26ud%3DREDACTED%26ver%3Dnull%26type%3Djsfsperf%26sver%3D1.2.9%26sign%3DREDACTED",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "smart-scheduling.yungu.org",
+  "method": "GET",
+  "path": "/api/analytics",
+  "pages": [
+   "我的选课"
+  ],
+  "query": "moduleName=%E6%95%99%E5%8A%A1%E5%B9%B3%E5%8F%B0&submoduleName=%E9%80%89%E8%AF%BE%E5%B9%B3%E5%8F%B0&functionName=&pageName=%E9%80%89%E8%AF%BE%E7%AE%A1%E7%90%86&buttonName=&clientType=1",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "smart-scheduling.yungu.org",
+  "method": "POST",
+  "path": "/api/choose/studentListCourse",
+  "pages": [
+   "我的选课"
+  ],
+  "query": "",
+  "keys": "{choosePlanList,pageCount,pageNum,total}",
+  "status": "True"
+ },
+ {
+  "domain": "smart-scheduling.yungu.org",
+  "method": "GET",
+  "path": "/api/current/user",
+  "pages": [
+   "学习中心 library"
+  ],
+  "query": "",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "POST",
+  "path": "/api/achievement/result_wall",
+  "pages": [
+   "成长记录-PC全屏列表",
+   "成长记录-PC列表",
+   "成长记录-家长端全屏列表",
+   "成长记录-家长端列表",
+   "成长记录-教师移动列表",
+   "未来规划/选校单"
+  ],
+  "query": "",
+  "keys": "{pageSize,pageNum,total,data}",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/all/course/grades",
+  "pages": [
+   "听评课-新建教学反思",
+   "听评课-新建评价"
+  ],
+  "query": "",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/analytics",
+  "pages": [
+   "任务",
+   "任务页 首页",
+   "兑换规则",
+   "公共详情页",
+   "公开课",
+   "勋章管理",
+   "勋章规则",
+   "升学-学生列表",
+   "升学-数据分析",
+   "升学-面谈记录",
+   "历史课程",
+   "听评课-听评课记录",
+   "听评课-听课记录列表",
+   "听评课-听课评估",
+   "听评课-教学反思",
+   "听评课-新建听课记录",
+   "听评课-新建教学反思",
+   "听评课-新建评价",
+   "听评课-校级配置",
+   "听评课-评价等级标准",
+   "听评课-评价表模板配置",
+   "周计划-周计划列表",
+   "周计划-教学计划",
+   "好习惯与服务登记",
+   "学生行为分析",
+   "学生行为详情",
+   "学生详情页",
+   "家长详情页",
+   "小组行为详情",
+   "工具箱/荣誉",
+   "成长记录-PC全屏列表",
+   "成长记录-PC列表",
+   "成长记录-v4模板详情配置",
+   "成长记录-v4模板配置",
+   "成长记录-家长端全屏列表",
+   "成长记录-家长端列表",
+   "成长记录-教师移动列表",
+   "成长记录-旧模板选择",
+   "成长记录-模板配置",
+   "成长记录-统计导出",
+   "成长记录-草稿",
+   "成长记录-草稿箱",
+   "成长记录-记录看板",
+   "成长记录-选择模板",
+   "我的课程",
+   "日程/校历",
+   "日程页",
+   "班级行为分析",
+   "班级行为基础设置",
+   "班级行为报告",
+   "班级行为模板",
+   "班级行为详情",
+   "统一评比规则",
+   "自动指标日志",
+   "自动记录规则",
+   "行为基础设置",
+   "行为管理",
+   "行为预警",
+   "错题集"
+  ],
+  "query": "moduleName=%E6%95%99%E8%82%B2%E6%95%99%E5%AD%A6%E5%B9%B3%E5%8F%B0&submoduleName=%E4%BD%9C%E4%B8%9A%E5%8F%8A%E6%99%BA%E6%85%A7%E8%AF%BE%E5%A0%82%E5%B7%A5%E5%85%B7&functionName=&pageName=%E4%BB%BB%E5%8A%A1&buttonName=&clientType=1",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/appValueConfig",
+  "pages": [
+   "init",
+   "任务页 首页",
+   "升学-面谈记录",
+   "听评课-新建评价",
+   "周计划-周计划列表",
+   "学习/我的课程",
+   "课程详情 /attendCourseDetail"
+  ],
+  "query": "key=pcParentStudentConfig",
+  "keys": "{schoolIds,layoutSwitch,userIds}",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/board/getYearAndSemesterList",
+  "pages": [
+   "任务/任务统计"
+  ],
+  "query": "",
+  "keys": "[{semesterId,semesterName,semesterEnName,startTime,endTime,startTimeLong,endTimeLong,current,schoolYearId}]",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/board/habitEvaluationPlanList",
+  "pages": [
+   "好习惯与服务登记"
+  ],
+  "query": "semesterId=491",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/capture/findTreeView",
+  "pages": [
+   "成长记录-PC全屏列表",
+   "成长记录-PC列表",
+   "成长记录-家长端全屏列表",
+   "成长记录-家长端列表",
+   "记录"
+  ],
+  "query": "indicatorName=",
+  "keys": "[{id,name,description,remark,level,enable,treeViewResponseModels}]",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/capture/getTypeWork",
+  "pages": [
+   "成长记录-PC全屏列表",
+   "成长记录-PC列表",
+   "成长记录-家长端全屏列表",
+   "成长记录-家长端列表",
+   "记录"
+  ],
+  "query": "",
+  "keys": "[{typeWorkParentId,typeOfWorkId,typeWorkName,markTypeOfWork,typeWorkEname,label}]",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/capture/selectAllRegularLabel",
+  "pages": [
+   "成长记录-PC全屏列表",
+   "成长记录-PC列表",
+   "成长记录-家长端全屏列表",
+   "成长记录-家长端列表",
+   "记录"
+  ],
+  "query": "",
+  "keys": "[{id,createUser,createIdentity,indicatorId,labelName,labelEnName,deleted,remark,createTime,modifyTime,regularCount,eduGroupCompanyId,schoolId}]",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/course/listCoursesBySemId",
+  "pages": [
+   "任务",
+   "任务页 已提交tab",
+   "听评课-听课记录列表",
+   "听评课-教学反思"
+  ],
+  "query": "semId=491",
+  "keys": "[{courseId,courseName,courseEnName,coursePicture,subjectIcon,subjectColor,suitGradeName,suitGradeList,suitSujectList,schoolYearName,schoolYearId,sortNo,grade}]",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/course/taskPublishs",
+  "pages": [
+   "init",
+   "课堂2.0",
+   "课堂2.0 课次",
+   "课堂内 点 退出课堂",
+   "错题集"
+  ],
+  "query": "courseId=1086&inCludeTaskStatus=0&pageNum=1&pageSize=50&schoolYearId=321&semesterId=491&sortType=1",
+  "keys": "{pageSize,pageNum,total,data}",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/current/user/identity",
+  "pages": [
+   "成长记录-教师移动列表"
+  ],
+  "query": "",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/currentIdentity",
+  "pages": [
+   "我的课程"
+  ],
+  "query": "",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/currentUser",
+  "pages": [
+   "init",
+   "任务页 已提交tab",
+   "任务页 首页",
+   "升学-成绩单",
+   "升学-数据分析",
+   "升学-文书",
+   "升学-标化考试",
+   "升学-面谈记录",
+   "听评课-听课记录列表",
+   "听评课-新建评价",
+   "学习/我的课程",
+   "点 开始上课",
+   "点击某课次 0910费孝通",
+   "课堂内 点 退出课堂",
+   "课程详情 /attendCourseDetail",
+   "错题集"
+  ],
+  "query": "",
+  "keys": "{name,enName,avatar,userId,identify,identifies,currentIdentity,childrenInfoList,currentChildId,currentChildName,identityShowName,studentNo,phoneNumber,sex,email,grade,stage,reviewExamAnalysisPower,classEvaluationIsPower,reviewAllScoreCorrectionPower}",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/demoExport",
+  "pages": [
+   "成长记录-统计导出"
+  ],
+  "query": "",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/draft/allSimpleDraft",
+  "pages": [
+   "成长记录-草稿箱"
+  ],
+  "query": "pageSize=10",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/enrolmentPlan/acl",
+  "pages": [
+   "升学-X 档案",
+   "升学-专业分类设置",
+   "升学-基础设置",
+   "升学-学生列表",
+   "升学-指导设置",
+   "升学-数据分析",
+   "升学-文书",
+   "升学-文件分类设置",
+   "升学-标化考试",
+   "升学-校友去向",
+   "升学-申请记录",
+   "升学-选校单",
+   "升学-院校库",
+   "升学-院校来访记录",
+   "未来规划/选校单"
+  ],
+  "query": "code=enrolmentTutor",
+  "keys": "{overview,enrolmentPrepare}",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/enrolmentPlan/alreadyStages",
+  "pages": [
+   "升学-基础设置"
+  ],
+  "query": "",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "POST",
+  "path": "/api/enrolmentPlan/applicationEssayList",
+  "pages": [
+   "升学-文书"
+  ],
+  "query": "",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/enrolmentPlan/applicationEssayPlatformList",
+  "pages": [
+   "升学-文书"
+  ],
+  "query": "",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/enrolmentPlan/applicationEssayStatusEnum",
+  "pages": [
+   "升学-文书"
+  ],
+  "query": "",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/enrolmentPlan/applicationEssayStudentList",
+  "pages": [
+   "升学-文书"
+  ],
+  "query": "",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "POST",
+  "path": "/api/enrolmentPlan/applicationEssayTabCount",
+  "pages": [
+   "升学-文书"
+  ],
+  "query": "",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/enrolmentPlan/applicationEssayTypeList",
+  "pages": [
+   "升学-文书"
+  ],
+  "query": "",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/enrolmentPlan/baseWriteTemplateInfo",
+  "pages": [
+   "升学-选校单",
+   "未来规划/选校单"
+  ],
+  "query": "",
+  "keys": "{setStatus,list}",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/enrolmentPlan/country",
+  "pages": [
+   "升学-选校单",
+   "升学-院校库",
+   "升学-院校来访记录",
+   "未来规划/选校单"
+  ],
+  "query": "",
+  "keys": "[{countryId,countryName,countryEnName,num}]",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/enrolmentPlan/fileType/fileList",
+  "pages": [
+   "升学-X 档案"
+  ],
+  "query": "typeId=",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/enrolmentPlan/fileType/infoList",
+  "pages": [
+   "升学-X 档案"
+  ],
+  "query": "",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/enrolmentPlan/fileTypeList",
+  "pages": [
+   "升学-X 档案"
+  ],
+  "query": "",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/enrolmentPlan/fileTypeListNum",
+  "pages": [
+   "升学-X 档案"
+  ],
+  "query": "",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/enrolmentPlan/getPlanList",
+  "pages": [
+   "升学-成绩单",
+   "未来规划/成绩单"
+  ],
+  "query": "",
+  "keys": "[]",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/enrolmentPlan/gradeList",
+  "pages": [
+   "升学-X 档案",
+   "升学-学生列表",
+   "升学-文书",
+   "升学-选校单",
+   "未来规划/选校单"
+  ],
+  "query": "",
+  "keys": "[{gradeId,stageId,name,gradeName,gradeEnName,currentPaperGradeStatus}]",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/enrolmentPlan/groupList",
+  "pages": [
+   "升学-X 档案",
+   "升学-学生列表",
+   "升学-选校单",
+   "未来规划/选校单"
+  ],
+  "query": "gradeId=",
+  "keys": "[{groupId,sort,groupName,groupEName,groupEnName,courseTeacherNames,scoreSectionAnalyseRow,studentList}]",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/enrolmentPlan/permission",
+  "pages": [
+   "升学-成绩单",
+   "未来规划/成绩单"
+  ],
+  "query": "",
+  "keys": "boolean",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/enrolmentPlan/possibilityType",
+  "pages": [
+   "升学-选校单",
+   "未来规划/选校单"
+  ],
+  "query": "",
+  "keys": "[{typeId,typeName,typeEnName,num,sort}]",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/enrolmentPlan/schoolYearList",
+  "pages": [
+   "升学-文书",
+   "升学-选校单",
+   "未来规划/选校单"
+  ],
+  "query": "",
+  "keys": "[{schoolYearId,schoolYear,schoolYearName,schoolYearEnglishName,ifCurrentSchoolYear,semesterList,current}]",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/enrolmentPlan/specialtyTypeList",
+  "pages": [
+   "升学-专业分类设置",
+   "升学-文书",
+   "升学-选校单",
+   "未来规划/选校单"
+  ],
+  "query": "",
+  "keys": "[{specialtyTypeId,specialtyTypeName,specialtyTypeEnName,sortNum,num,adminIds}]",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/enrolmentPlan/studentInfo",
+  "pages": [
+   "升学-选校单",
+   "未来规划/选校单"
+  ],
+  "query": "",
+  "keys": "{studentUserId,studentName,studentEnName,avatar,avatarUrl,groupId,groupName,groupEnName,sex,enrolmentTutorList,planCountryList,planSpecialtyTypeList,schoolYear,tutorList,chiefTutorList,universityList}",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/enrolmentPlan/studentList",
+  "pages": [
+   "升学-学生列表"
+  ],
+  "query": "queryType=1",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/enrolmentPlan/targetSchoolByStudent",
+  "pages": [
+   "升学-选校单",
+   "未来规划/选校单"
+  ],
+  "query": "schoolYearId=&gradeId=&groupId=&studentName=&countryId=&possibilityType=&universityId=&specialtyName=&specialtyTypeId=&pageSize=30&pageNum=1",
+  "keys": "{total,data,columnList,courseNameType,keyword,scholarshipCount,scholarshipInfo}",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/enrolmentPlan/universityList",
+  "pages": [
+   "升学-选校单",
+   "升学-院校库",
+   "未来规划/选校单"
+  ],
+  "query": "countryId=&pageSize=30&pageNum=1",
+  "keys": "{total,data,columnList,courseNameType,keyword,scholarshipCount,scholarshipInfo}",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "POST",
+  "path": "/api/enrolmentPlan/visitRecordList",
+  "pages": [
+   "升学-院校来访记录"
+  ],
+  "query": "",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/evaluation/indicator/ifHighSchoolStudent",
+  "pages": [
+   "升学-标化考试"
+  ],
+  "query": "",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/export/achievement/result/whiteList",
+  "pages": [
+   "成长记录-PC全屏列表",
+   "成长记录-PC列表",
+   "成长记录-家长端全屏列表",
+   "成长记录-家长端列表",
+   "记录"
+  ],
+  "query": "",
+  "keys": "boolean",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/feedback/stageBySchool",
+  "pages": [
+   "升学-基础设置"
+  ],
+  "query": "",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/file/preview",
+  "pages": [
+   "听评课-听课记录列表",
+   "点击某课次 0910费孝通"
+  ],
+  "query": "previewId=10924054",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/get/openLessonList",
+  "pages": [
+   "公开课"
+  ],
+  "query": "queryType=",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/get/user/orgSchool",
+  "pages": [
+   "成长记录-教师移动列表"
+  ],
+  "query": "",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/getActivity",
+  "pages": [
+   "点 开始上课",
+   "点击某课次 0910费孝通",
+   "课堂2.0 课次",
+   "课堂2.0/进入课次",
+   "课堂内 点 计划"
+  ],
+  "query": "activityId=191679&type=3",
+  "keys": "{id,unitId,name,studentVisible,startTime,startTimeStamp,endTime,endTimeStamp,teacherInfoResponses,coverFileUrl,editPermission,ename,groupInfoResponses,classHour,classHourRange,resourceCount,taskTotalCount,taskCompleteCount,courseName,taskCreateTime}",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/getAllSchool",
+  "pages": [
+   "成长记录-教师移动列表"
+  ],
+  "query": "",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/getAllTasks",
+  "pages": [
+   "任务",
+   "任务页 已提交tab"
+  ],
+  "query": "courseId=&includeContentLike=&inCludeTaskStatus=0&pageNum=1&pageSize=10&sortType=2",
+  "keys": "{pageSize,pageNum,total,data}",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/getAllTeachers",
+  "pages": [
+   "听评课-听课记录列表",
+   "听评课-听课评估",
+   "听评课-教学反思",
+   "听评课-新建听课记录",
+   "听评课-新建评价"
+  ],
+  "query": "matchName=",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/getAllTeachersByOrg",
+  "pages": [
+   "升学-专业分类设置",
+   "升学-文书"
+  ],
+  "query": "matchName=",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/getMixedPublishDetail",
+  "pages": [
+   "点 开始上课",
+   "点击某课次 0910费孝通",
+   "课堂2.0 课次",
+   "课堂2.0/进入课次"
+  ],
+  "query": "taskPublishId=89007",
+  "keys": "{courseId,courseName,taskTitle,taskContent,taskDescription,useTime,sendTime,endTime,mainTeachers,fileList,taskDescribe,taskSatus,taskStatusId,taskPublishId,taskId,ifIsOpenTaskPublish,distributioType,doTaskStatusId,totalScore,evaluationItemRubricsResponses}",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/getSemesterByYearId",
+  "pages": [
+   "历史课程"
+  ],
+  "query": "yearId=321",
+  "keys": "[{id,yearId,schName,schEname,semId,semName,semEname,semesterType,ifCurrentSemester,ifHistorySemester,eduGroupCompanyId,schoolId,startTime,endTime}]",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/getTaskDataCount",
+  "pages": [
+   "任务/任务统计"
+  ],
+  "query": "studentId=100000000001&weekType=4&startTime=2026-07-20&endTime=2027-01-31",
+  "keys": "{taskEveryDayCountList,taskSevenDayCountList}",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/getTutorSchoolConfig",
+  "pages": [
+   "成长记录-PC全屏列表",
+   "成长记录-PC列表"
+  ],
+  "query": "",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/getUnitStudent",
+  "pages": [
+   "点 开始上课",
+   "点击某课次 0910费孝通",
+   "课堂2.0 课次",
+   "课堂2.0/进入课次"
+  ],
+  "query": "unitId=38175",
+  "keys": "{id,semesterId,courseId,name,ename,startTime,endTime,startTimeStamp,endTimeStamp,status,orgId,studentVisible,activityResponseList,targetDTOList,indicatorTreeResponses,teacherResourceShowModels,elementContentResponseList,elementContentLayout,teacherInfoResponseList,lessonGroupResponseList}",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/growthRecord/semesterList",
+  "pages": [
+   "成长记录-PC全屏列表",
+   "成长记录-PC列表",
+   "成长记录-家长端全屏列表",
+   "成长记录-家长端列表",
+   "记录"
+  ],
+  "query": "",
+  "keys": "[]",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/home-school/new-version-gray",
+  "pages": [
+   "成长记录-PC全屏列表",
+   "成长记录-PC列表",
+   "成长记录-v4模板配置",
+   "成长记录-模板配置",
+   "成长记录-记录看板",
+   "成长记录-选择模板"
+  ],
+  "query": "",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/home-school/templates",
+  "pages": [
+   "成长记录-v4模板配置",
+   "成长记录-模板配置"
+  ],
+  "query": "pageNum=1",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/home-school/typeWorkList",
+  "pages": [
+   "成长记录-v4模板配置",
+   "成长记录-模板配置"
+  ],
+  "query": "",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/homeSchool/getSchoolRoleList",
+  "pages": [
+   "升学-文书"
+  ],
+  "query": "",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/homeSchool/selectTemplateList",
+  "pages": [
+   "成长记录-PC全屏列表",
+   "成长记录-PC列表",
+   "成长记录-选择模板"
+  ],
+  "query": "enrolmentStatus=false",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/homeSchool/stageBySchool",
+  "pages": [
+   "成长记录-v4模板配置",
+   "成长记录-模板配置"
+  ],
+  "query": "",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/ifTutorSchoolConfig",
+  "pages": [
+   "成长记录-PC全屏列表",
+   "成长记录-PC列表"
+  ],
+  "query": "",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/lesson/getReflectionOrRecordByLessonId",
+  "pages": [
+   "听评课-听课评估",
+   "听评课-新建听课记录",
+   "听评课-新建教学反思"
+  ],
+  "query": "typeSource=12",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/lesson/lectureRecordAndTeachingReflection",
+  "pages": [
+   "听评课-听课评估",
+   "听评课-新建听课记录"
+  ],
+  "query": "",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/list/all/subject",
+  "pages": [
+   "听评课-新建教学反思",
+   "听评课-新建评价"
+  ],
+  "query": "",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "POST",
+  "path": "/api/listSchoolConfig",
+  "pages": [
+   "听评课-听课记录列表",
+   "听评课-教学反思"
+  ],
+  "query": "",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/listUnitUnderCourseStudent",
+  "pages": [
+   "init",
+   "课堂2.0",
+   "课堂2.0 课次",
+   "课堂内 点 退出课堂",
+   "错题集"
+  ],
+  "query": "courseId=1086&semesterId=491",
+  "keys": "[{id,semesterId,courseId,name,ename,startTime,endTime,startTimeStamp,endTimeStamp,status,orgId,studentVisible,activityResponseList,targetDTOList,indicatorTreeResponses,teacherResourceShowModels,elementContentResponseList,elementContentLayout,teacherInfoResponseList,lessonGroupResponseList}]",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/listYearAndSemester",
+  "pages": [
+   "init",
+   "任务",
+   "任务/任务统计",
+   "任务页 已提交tab",
+   "勋章管理",
+   "听评课-听评课记录",
+   "听评课-听课记录列表",
+   "听评课-听课评估",
+   "听评课-教学反思",
+   "听评课-新建听课记录",
+   "听评课-新建教学反思",
+   "听评课-新建评价",
+   "周计划-教学计划",
+   "好习惯与服务登记",
+   "成长记录-PC全屏列表",
+   "成长记录-PC列表",
+   "成长记录-家长端全屏列表",
+   "成长记录-家长端列表",
+   "成长记录-教师移动列表",
+   "行为管理",
+   "课堂内 点 退出课堂",
+   "错题集"
+  ],
+  "query": "",
+  "keys": "[{id,yearId,schName,schEname,semId,semName,semEname,semesterType,ifCurrentSemester,ifHistorySemester,eduGroupCompanyId,schoolId,startTime,endTime}]",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/messageCenter/count",
+  "pages": [
+   "init",
+   "任务页 首页",
+   "升学-面谈记录",
+   "听评课-新建评价",
+   "学习/我的课程",
+   "家长详情页",
+   "成长记录-PC全屏列表",
+   "成长记录-PC列表",
+   "成长记录-家长端全屏列表",
+   "成长记录-家长端列表",
+   "消息通知",
+   "课程详情 /attendCourseDetail"
+  ],
+  "query": "",
+  "keys": "{totalRead,unreadTotal}",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/my/classroom/courses",
+  "pages": [
+   "init",
+   "课堂2.0",
+   "课堂2.0 课次",
+   "课堂内 点 退出课堂",
+   "错题集"
+  ],
+  "query": "schoolYearId=321&semesterId=491&withNoticeStatus=true",
+  "keys": "{pageSize,pageNum,total,data}",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/my/courses",
+  "pages": [
+   "历史课程"
+  ],
+  "query": "ifQueryHistory=true&schoolYearId=321&pageNum=1&pageSize=12",
+  "keys": "{pageSize,pageNum,total,data}",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/my/currentCourses",
+  "pages": [
+   "任务",
+   "任务页 已提交tab",
+   "听评课-新建教学反思"
+  ],
+  "query": "",
+  "keys": "{pageSize,pageNum,total,data}",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/new/getStudentGroupList/pc",
+  "pages": [
+   "成长记录-记录看板"
+  ],
+  "query": "",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "POST",
+  "path": "/api/new/getTaskResultList",
+  "pages": [
+   "点 开始上课",
+   "点击某课次 0910费孝通",
+   "课堂2.0 课次",
+   "课堂2.0/进入课次"
+  ],
+  "query": "",
+  "keys": "{pageSize,pageNum,total,data}",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/new/group/list/pc",
+  "pages": [
+   "勋章管理",
+   "周计划-周计划列表",
+   "周计划-教学计划"
+  ],
+  "query": "matchName=",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/openLesson/listLessonOpenClassification",
+  "pages": [
+   "公开课"
+  ],
+  "query": "",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/openLesson/options",
+  "pages": [
+   "公开课",
+   "听评课-听课记录列表",
+   "听评课-教学反思"
+  ],
+  "query": "ifAllSubject=true",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/openLesson/permission",
+  "pages": [
+   "听评课-听评课记录"
+  ],
+  "query": "",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/plan/checkUserIsDirectorOfTeaching",
+  "pages": [
+   "周计划-教学计划"
+  ],
+  "query": "",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "POST",
+  "path": "/api/plan/detail",
+  "pages": [
+   "周计划-周计划列表"
+  ],
+  "query": "",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/plan/getOpenCourseStageList",
+  "pages": [
+   "周计划-周计划列表"
+  ],
+  "query": "",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "POST",
+  "path": "/api/plan/pageList",
+  "pages": [
+   "勋章管理",
+   "周计划-教学计划"
+  ],
+  "query": "",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "POST",
+  "path": "/api/plan/pageListPlanWeek",
+  "pages": [
+   "周计划-周计划列表"
+  ],
+  "query": "",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/preview_file",
+  "pages": [
+   "公开课",
+   "日程/校历"
+  ],
+  "query": "id=10793782",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/question/level/list",
+  "pages": [
+   "评估练习/错题集",
+   "错题集",
+   "错题集首页"
+  ],
+  "query": "",
+  "keys": "[{code,levelName}]",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/schoolYear",
+  "pages": [
+   "init",
+   "任务",
+   "任务页 已提交tab",
+   "历史课程",
+   "成长记录-PC全屏列表",
+   "成长记录-PC列表",
+   "成长记录-家长端全屏列表",
+   "成长记录-家长端列表",
+   "课堂2.0",
+   "课堂内 点 退出课堂",
+   "错题集"
+  ],
+  "query": "",
+  "keys": "[{schoolYearId,schoolYear,schoolYearName,schoolYearEnglishName,ifCurrentSchoolYear,semesterList,current}]",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/stage/list",
+  "pages": [
+   "听评课-新建教学反思",
+   "听评课-新建评价",
+   "自动指标日志"
+  ],
+  "query": "",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/standardizedTest/listByStudent",
+  "pages": [
+   "升学-标化考试"
+  ],
+  "query": "pageNum=1",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/standardizedTest/numByStudent",
+  "pages": [
+   "升学-标化考试"
+  ],
+  "query": "standardizedTestCategory=language",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/student/activity/visibility",
+  "pages": [
+   "课堂2.0 课次",
+   "课堂2.0/计划-学生资源",
+   "课堂内 点 计划"
+  ],
+  "query": "activityId=191679",
+  "keys": "{openLessonStatus,learnCaseVisible}",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "POST",
+  "path": "/api/student/getAchievementDetail",
+  "pages": [
+   "点 开始上课",
+   "点击某课次 0910费孝通",
+   "课堂2.0 课次",
+   "课堂2.0/进入课次"
+  ],
+  "query": "",
+  "keys": "{taskPublishId,taskUserRelationId,achievementStatus,evaluationItemResultResponse,feedback,fileModelList,permissionsOperationalEdit,distributionType,scopes,aiFeedbackStudentVisible,textStatus,achievementUserResponse,shareCount,markHighlightMoment,permissionsOperationalHighlightMoment,achievementId,courseId,taskStatus}",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "POST",
+  "path": "/api/student/getAchievementDetail/comment",
+  "pages": [
+   "点 开始上课",
+   "点击某课次 0910费孝通",
+   "课堂2.0 课次",
+   "课堂2.0/进入课次"
+  ],
+  "query": "",
+  "keys": "[]",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "POST",
+  "path": "/api/student/getAchievementDetail/fileList",
+  "pages": [
+   "点 开始上课",
+   "点击某课次 0910费孝通",
+   "课堂2.0 课次",
+   "课堂2.0/进入课次"
+  ],
+  "query": "",
+  "keys": "{taskPublishId,taskUserRelationId,achievementStatus,evaluationItemResultResponse,feedback,fileModelList,permissionsOperationalEdit,distributionType,scopes,aiFeedbackStudentVisible,textStatus,achievementUserResponse,shareCount,markHighlightMoment,permissionsOperationalHighlightMoment,achievementId,courseId,taskStatus}",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/studentHomeworkCourseStatistics",
+  "pages": [
+   "任务/任务统计"
+  ],
+  "query": "studentId=100000000001&weekType=4&startTime=2026-07-20&endTime=2027-01-31",
+  "keys": "{stuId,teamId,taskPublishId,businessDefinitionsubmitStatus,stuName,stuEName,groupName,courseId,courseName,stuAvatar,submitTime,avgTaskSubmissionRate,avgPunctualitySubmissionRate,taskSubmissionRate,punctualitySubmissionRate,totalTaskCount,notDueTaskCount,notDueTaskList,unpaidTaskCount,redoTaskCount}",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/studentHomeworkCourses",
+  "pages": [
+   "任务/任务统计"
+  ],
+  "query": "studentId=100000000001",
+  "keys": "[{courseId,courseName,courseEnName}]",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/studentInfoAndSubmissionRate",
+  "pages": [
+   "任务/任务统计"
+  ],
+  "query": "studentId=100000000001&weekType=4&startTime=2026-07-20&endTime=2027-01-31",
+  "keys": "{stuId,stuName,stuAvatar,sex,studentNo,groupName,gradeName,tutorName,attendanceRate,taskSubmissionRate,teacherConfirmRate,punctualitySubmissionRate,unpaidTaskCount,redoTaskCount,overdueTaskCount,courseScore,totalScore,score,mark,scoreColor}",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/taskPublish/getTaskCountForStudent",
+  "pages": [
+   "任务",
+   "任务页 已提交tab"
+  ],
+  "query": "courseId=",
+  "keys": "{todayCount,yesterdayCount,earlierCount,delayedCount,dueTodayCount,dueTomorrowCount,dueRecentlyCount,otherCount,dueUpdateCount,allDelayedCount,totalCount}",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/taskPublish/taskCalendar",
+  "pages": [
+   "任务/任务日历"
+  ],
+  "query": "doTaskStatusId%5B0%5D=1&doTaskStatusId%5B1%5D=2&doTaskStatusId%5B2%5D=3&doTaskStatusId%5B3%5D=4&startTime=2026-10-12%2000%3A00%3A00&endTime=2026-10-18%2023%3A59%3A59",
+  "keys": "[{courseName,taskList}]",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/taskRateSettings/resolve",
+  "pages": [
+   "任务/任务统计"
+  ],
+  "query": "studentId=100000000001",
+  "keys": "{stage,taskSubmissionRate,punctualitySubmissionRate,teacherConfirmRate}",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/taskSubmissionRateGroupByCourse",
+  "pages": [
+   "任务/任务统计"
+  ],
+  "query": "studentId=100000000001&weekType=4&startTime=2026-07-20&endTime=2027-01-31",
+  "keys": "[{id,studentUserId,stage,semesterId,subjectId,courseId,courseName,courseEname,credit,difficultyFactor,status,attendanceRate,taskSubmissionRate,teacherConfirmRate,punctualitySubmissionRate,courseScore,courseScoreLevel,color,studyHabit,highlightNum}]",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/template/list",
+  "pages": [
+   "成长记录-旧模板选择"
+  ],
+  "query": "",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/template/listForStage",
+  "pages": [
+   "成长记录-记录看板"
+  ],
+  "query": "",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/user/relation/acl",
+  "pages": [
+   "公开课",
+   "听评课-听评课记录"
+  ],
+  "query": "",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/user/relation/checkIfCanSetStructuredListen",
+  "pages": [
+   "听评课-听课记录列表",
+   "听评课-教学反思"
+  ],
+  "query": "",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/user/relation/checkPublishDiagnosticLessonPermission",
+  "pages": [
+   "公开课"
+  ],
+  "query": "",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/user/relation/grayFeatures",
+  "pages": [
+   "听评课-听评课记录",
+   "听评课-听课评估",
+   "听评课-新建听课记录",
+   "听评课-新建教学反思",
+   "听评课-新建评价",
+   "听评课-校级配置",
+   "听评课-评价表模板配置"
+  ],
+  "query": "",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/user/relation/ifDirectorOfTeachingOrSubjectChief",
+  "pages": [
+   "听评课-听课记录列表",
+   "听评课-教学反思"
+  ],
+  "query": "",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/user/relation/lessonList",
+  "pages": [
+   "听评课-听评课记录"
+  ],
+  "query": "semesterId=491",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/user/relation/lessonListStatistics",
+  "pages": [
+   "听评课-听评课记录"
+  ],
+  "query": "semesterId=491",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/user/relation/lessonSchoolConfig",
+  "pages": [
+   "公开课",
+   "听评课-听评课记录",
+   "听评课-听课评估",
+   "听评课-新建听课记录",
+   "听评课-校级配置"
+  ],
+  "query": "",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/user/relation/listenStatistics",
+  "pages": [
+   "听评课-听课记录列表"
+  ],
+  "query": "semesterId=491",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/user/relation/listenSubjectList",
+  "pages": [
+   "听评课-听课记录列表"
+  ],
+  "query": "semesterId=491",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/user/relation/myRecordList",
+  "pages": [
+   "听评课-听课记录列表",
+   "听评课-教学反思"
+  ],
+  "query": "pageSize=10",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/user/relation/openLessonCalendar",
+  "pages": [
+   "听评课-听课记录列表"
+  ],
+  "query": "startTime=2026-10-01%2000%3A00%3A00",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/user/relation/openLessonList",
+  "pages": [
+   "听评课-听课记录列表",
+   "听评课-教学反思"
+  ],
+  "query": "pageNum=1",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/user/relation/recordList",
+  "pages": [
+   "听评课-听课记录列表",
+   "听评课-教学反思"
+  ],
+  "query": "pageSize=10",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/user/relation/semesterStatistics",
+  "pages": [
+   "听评课-听课记录列表",
+   "听评课-教学反思"
+  ],
+  "query": "semesterId=491",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/api/v2/wrong-questions/available-subjects",
+  "pages": [
+   "评估练习/错题集",
+   "错题集",
+   "错题集首页"
+  ],
+  "query": "",
+  "keys": "[]",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/calendar/api/behaviorRecord/aiAssistant/enabled",
+  "pages": [
+   "任务/任务统计",
+   "学生行为分析",
+   "学生行为报告",
+   "学生行为详情",
+   "小组行为详情",
+   "成长记录-记录看板",
+   "班级行为分析",
+   "班级行为基础设置",
+   "班级行为报告",
+   "班级行为模板",
+   "班级行为详情",
+   "班级评比审批详情",
+   "综合评价/学生行为",
+   "自动记录规则",
+   "行为基础设置",
+   "行为管理"
+  ],
+  "query": "",
+  "keys": "boolean",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/calendar/api/behaviorRecord/getOwnChildrenInfo",
+  "pages": [
+   "班级行为报告",
+   "班级行为模板"
+  ],
+  "query": "",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/calendar/api/behaviorRecord/getUserSubject",
+  "pages": [
+   "任务/任务统计",
+   "综合评价/学生行为",
+   "行为管理"
+  ],
+  "query": "stage=4",
+  "keys": "[{id,name,enName,code,status,disable,sortNo,remark,eduGroupCompanyId,schoolId,relatedcCoursesNumber,keyWord,pageSize,pageNum,color,icon,stageIds,stageIdsString,ratioCalculate,chapterEnable}]",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/calendar/api/behaviorRecord/groupAnalyze",
+  "pages": [
+   "小组行为详情"
+  ],
+  "query": "groupId=",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/calendar/api/behaviorRecord/listSubjectByStage",
+  "pages": [
+   "任务/任务统计",
+   "综合评价/学生行为",
+   "行为基础设置",
+   "行为管理"
+  ],
+  "query": "stage=4",
+  "keys": "[{id,name,enName,code,status,disable,sortNo,remark,eduGroupCompanyId,schoolId,relatedcCoursesNumber,keyWord,pageSize,pageNum,color,icon,stageIds,stageIdsString,ratioCalculate,chapterEnable}]",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/calendar/api/behaviorSku/listSku",
+  "pages": [
+   "兑换规则"
+  ],
+  "query": "stage=1",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/calendar/api/behaviorSku/listSkuExchange",
+  "pages": [
+   "任务/任务统计",
+   "综合评价/学生行为",
+   "行为管理"
+  ],
+  "query": "exchangeUserId=100000000001&status=&pageSize=999&pageNum=1&needBalance=true",
+  "keys": "{count,cost,balance,pageNum,pageSize,total,recordList}",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "POST",
+  "path": "/calendar/api/classBehaviorRecord/allStu/behavior",
+  "pages": [
+   "小组行为详情"
+  ],
+  "query": "",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/calendar/api/classBehaviorRecord/behavior/grade",
+  "pages": [
+   "班级行为报告",
+   "班级行为模板"
+  ],
+  "query": "",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "POST",
+  "path": "/calendar/api/current/user",
+  "pages": [
+   "日程",
+   "日程/校历",
+   "日程页"
+  ],
+  "query": "",
+  "keys": "{name,avatar,userId,identify,identifies,currentIdentity,currentChildId,currentChildName,identityShowName,studentNo,phoneNumber,stage,campusNum,eduGroupCompanyId,schoolId,schoolOutPutModel}",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "POST",
+  "path": "/calendar/api/exchange/count",
+  "pages": [
+   "任务/任务统计",
+   "综合评价/学生行为",
+   "行为管理"
+  ],
+  "query": "",
+  "keys": "{studentId,studentName,groupId,groupName,chiefTutorId,chiefTutorName,revokeCount,recordConfigScore,recordConfigSubjectScore}",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/calendar/api/newBehaviorRecord/behavior/calculation/list",
+  "pages": [
+   "任务/任务统计",
+   "综合评价/学生行为",
+   "行为管理"
+  ],
+  "query": "stage=4",
+  "keys": "[]",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/calendar/api/newBehaviorRecord/behavior/grade",
+  "pages": [
+   "任务/任务统计",
+   "勋章规则",
+   "综合评价/学生行为",
+   "行为管理"
+  ],
+  "query": "",
+  "keys": "[{stage,stageName,stageEnName,behaviorManagement,gradeList,groupList}]",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/calendar/api/newBehaviorRecord/behavior/permission",
+  "pages": [
+   "任务/任务统计",
+   "综合评价/学生行为",
+   "行为管理"
+  ],
+  "query": "stage=4",
+  "keys": "{stage,behavior}",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/calendar/api/newBehaviorRecord/checkConfigPermission",
+  "pages": [
+   "任务/任务统计",
+   "班级行为报告",
+   "班级行为模板",
+   "综合评价/学生行为",
+   "行为管理"
+  ],
+  "query": "",
+  "keys": "boolean",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/calendar/api/newBehaviorRecord/checkStageConfigPermission",
+  "pages": [
+   "任务/任务统计",
+   "学生行为分析",
+   "班级行为分析",
+   "综合评价/学生行为",
+   "行为管理"
+  ],
+  "query": "stage=4",
+  "keys": "{behaviorManagement,punishment,showReviewEntry,showStudentRecordApproval,showCarbonCopy,studentScoreList,studentReportViewMyTutor,descRow,showCreator,defaultHierarchyView,warningManagement,canSeeManualWarningButton,detailScoreMode,behaviorSelectMode,collegeBaseScore,readScope,writeScope,selectBehaviorConfigMode}",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/calendar/api/newBehaviorRecord/earlyWarning/list",
+  "pages": [
+   "行为预警"
+  ],
+  "query": "stage=1",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "POST",
+  "path": "/calendar/api/newBehaviorRecord/earlyWarning/student/analysis",
+  "pages": [
+   "任务/任务统计",
+   "综合评价/学生行为",
+   "行为管理"
+  ],
+  "query": "",
+  "keys": "{overview,levelDistribution,revokeCompare,revokeTrendChart,topWarnings}",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/calendar/api/newBehaviorRecord/listBadge",
+  "pages": [
+   "勋章规则"
+  ],
+  "query": "stage=1",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/calendar/api/newBehaviorRecord/listBehavior",
+  "pages": [
+   "任务/任务统计",
+   "兑换规则",
+   "班级行为基础设置",
+   "统一评比规则",
+   "综合评价/学生行为",
+   "行为基础设置",
+   "行为管理"
+  ],
+  "query": "module=3&stage=4",
+  "keys": "[]",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/calendar/api/newBehaviorRecord/listBehaviorAllUseType",
+  "pages": [
+   "任务/任务统计",
+   "学生行为详情",
+   "小组行为详情",
+   "班级行为详情",
+   "综合评价/学生行为",
+   "行为管理"
+  ],
+  "query": "stage=4&filterEvaluator=false&includeRecordUsedBehavior=true&reportType=student&stuId=100000000001&gradeId=&startDay=2026-10-01&endDay=2026-10-31&scopeType=semester&semesterId=491",
+  "keys": "[{id,key,name,enName,usageEntryCode,stageList,type,score,level,sort,usageType,mergeCalculation,baseScore,includeCalculation,scoreType,gradeIdList,icon,parentId,desc,enDesc}]",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/calendar/api/newBehaviorRecord/listBehaviorTree",
+  "pages": [
+   "任务/任务统计",
+   "学生行为分析",
+   "班级行为分析",
+   "综合评价/学生行为",
+   "行为管理"
+  ],
+  "query": "module=3&stage=4",
+  "keys": "{header,data}",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/calendar/api/newBehaviorRecord/listStudentBadge",
+  "pages": [
+   "任务/任务统计",
+   "综合评价/学生行为",
+   "行为管理"
+  ],
+  "query": "studentId=100000000001&startDay=2026-10-01&endDay=2026-10-31",
+  "keys": "{userId,userName,userEnName,avatar,unionId,groupId,groupName,groupEnName,unlockedQuantity,lockedQuantity,modelList}",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/calendar/api/newBehaviorRecord/listTag",
+  "pages": [
+   "学生行为分析",
+   "班级行为分析",
+   "行为预警"
+  ],
+  "query": "keyword=",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/calendar/api/newBehaviorRecord/listTeacherInfo",
+  "pages": [
+   "学生行为分析",
+   "班级行为分析",
+   "行为预警"
+  ],
+  "query": "",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "POST",
+  "path": "/calendar/api/newBehaviorRecord/write/group",
+  "pages": [
+   "任务/任务统计",
+   "综合评价/学生行为",
+   "行为管理"
+  ],
+  "query": "",
+  "keys": "[{groupId,groupName,groupEnName,gradeId,gradeName,gradeEnName,stuGroupSort,myClass,chiefTutorClass}]",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/calendar/api/personal/schdedule/templateForPc",
+  "pages": [
+   "日程页"
+  ],
+  "query": "weekNumber=1&queryStartTime=1791734400000&queryEndTime=1792339199999",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/calendar/api/rank/getSchoolConfig",
+  "pages": [
+   "任务/任务统计",
+   "兑换规则",
+   "勋章规则",
+   "学生行为分析",
+   "班级行为分析",
+   "班级行为基础设置",
+   "统一评比规则",
+   "综合评价/学生行为",
+   "自动指标日志",
+   "自动记录规则",
+   "行为基础设置",
+   "行为管理",
+   "行为预警"
+  ],
+  "query": "stage=4",
+  "keys": "{id,behaviorManagement,stage,module,studentBaseScore,studentRankScore,groupBaseScore,groupRankScore,collegeBaseScore,readScope,writeScope,selectBehaviorConfigMode,showCollegeReport,showDormReport,adminOperatePermissions,defaultAddPage,badgeSchoolConfig,skuSchoolConfig,scoreAlias,autoRecordConfig}",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/calendar/api/rank/listRelatedBehavior",
+  "pages": [
+   "自动指标日志"
+  ],
+  "query": "stage=1",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/calendar/api/search/grades",
+  "pages": [
+   "自动记录规则"
+  ],
+  "query": "",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "POST",
+  "path": "/calendar/api/statistics/allStu/behavior",
+  "pages": [
+   "任务/任务统计",
+   "学生行为详情",
+   "班级行为详情",
+   "综合评价/学生行为",
+   "行为管理"
+  ],
+  "query": "",
+  "keys": "{pageSize,pageNum,total,data,dynamicFiltersSupported}",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "POST",
+  "path": "/calendar/api/statistics/behaviorSummary/indicator/detail/batch",
+  "pages": [
+   "任务/任务统计",
+   "未来规划/选校单",
+   "行为管理"
+  ],
+  "query": "",
+  "keys": "{overall:755:0,overall:756:1,overall:757:2,overall:758:3,overall:759:4,overall:760:5}",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "POST",
+  "path": "/calendar/api/statistics/distributionChartDetails/activeBehavior",
+  "pages": [
+   "任务/任务统计",
+   "综合评价/学生行为",
+   "行为管理"
+  ],
+  "query": "",
+  "keys": "{behaviorBoardRankModel,behaviorRadarChartModel}",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "POST",
+  "path": "/calendar/api/statistics/distributionChartDetails/radar",
+  "pages": [
+   "任务/任务统计",
+   "综合评价/学生行为",
+   "行为管理"
+  ],
+  "query": "",
+  "keys": "{behaviorBoardRankModel,behaviorRadarChartModel}",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/calendar/api/statistics/getTime",
+  "pages": [
+   "任务/任务统计",
+   "综合评价/学生行为",
+   "行为管理"
+  ],
+  "query": "queryType=0",
+  "keys": "{startTime,endTime}",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/calendar/api/statistics/group/analyze",
+  "pages": [
+   "班级行为详情"
+  ],
+  "query": "queryType=0",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/calendar/api/statistics/group/behaviorAnalyze",
+  "pages": [
+   "班级行为详情"
+  ],
+  "query": "queryType=0",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/calendar/api/statistics/group/chiefTutor",
+  "pages": [
+   "小组行为详情",
+   "班级行为详情"
+  ],
+  "query": "groupId=",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/calendar/api/statistics/group/dayAnalyze",
+  "pages": [
+   "班级行为详情"
+  ],
+  "query": "queryType=0",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/calendar/api/statistics/stu/behaviorAnalyze",
+  "pages": [
+   "学生行为详情"
+  ],
+  "query": "queryType=0",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/calendar/api/statistics/stu/dayAnalyze",
+  "pages": [
+   "学生行为详情"
+  ],
+  "query": "queryType=0",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/calendar/api/statistics/stu/detail",
+  "pages": [
+   "任务/任务统计",
+   "学生行为详情",
+   "综合评价/学生行为",
+   "行为管理"
+  ],
+  "query": "queryType=2&startTime=2026-10-01&endTime=2026-10-31&stuId=100000000001",
+  "keys": "[{id,name,enName,unionId,avatar,groupNum,stuGroupName,stuGroupEnName,groupId,gradeId,sort,rank,lastRank,statisticsType,score,studentScoreModelList,earlyWarningCountDTO,baseScore,positiveScore,negativeScore}]",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/calendar/api/statistics/stu/tutor",
+  "pages": [
+   "任务/任务统计",
+   "学生行为详情",
+   "综合评价/学生行为",
+   "行为管理"
+  ],
+  "query": "stuId=100000000001",
+  "keys": "[{id,name,enName,unionId,sort,score,stage}]",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "POST",
+  "path": "/calendar/api/studentManagement/studentSearch",
+  "pages": [
+   "任务/任务统计",
+   "综合评价/学生行为",
+   "行为管理"
+  ],
+  "query": "",
+  "keys": "[{unionId,userId,studentName,studentEnName,groupName,groupId,groupEnName,gradeId,gradeName,gradeEnName,stuNo,number,stage,stageName,stageEnName,avatar,studentFace,chiefTutorList,tutorList,room}]",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/calendar/api/teaching/allStageGrade",
+  "pages": [
+   "日程/校历"
+  ],
+  "query": "",
+  "keys": "[{id,stageName,stageEname,stage,grades}]",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/course/api/listAllOrgTeachers",
+  "pages": [
+   "日程/校历"
+  ],
+  "query": "",
+  "keys": "[{avatar,enName,id,name,orgFlag,spelling}]",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/course/api/role/baseTag/roleList",
+  "pages": [
+   "行为基础设置"
+  ],
+  "query": "schoolId=1",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/course/api/schoolCalendar/calendarCard/show",
+  "pages": [
+   "日程/校历"
+  ],
+  "query": "",
+  "keys": "{cardList,targetModelVersion,type,version}",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/course/api/schoolCalendar/checkPermission",
+  "pages": [
+   "日程/校历"
+  ],
+  "query": "cardId=8e6e25ef-d7aa-48d9-a3d0-8c24e7ba1cc2&semesterId=491",
+  "keys": "boolean",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/course/api/schoolCalendar/showConfig",
+  "pages": [
+   "日程/校历"
+  ],
+  "query": "cardId=8e6e25ef-d7aa-48d9-a3d0-8c24e7ba1cc2&semesterId=491",
+  "keys": "{configUuid,createTime,createUserId,deleted,eduGroupcompanyId,endMonth,id,language,managerUserIds,modifyTime,outSchoolPicUrl,picUrl,published,schoolId,semesterId,showType,startMonth,themeTypeModels}",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/course/api/schoolCalendar/showDetail",
+  "pages": [
+   "日程/校历"
+  ],
+  "query": "cardId=8e6e25ef-d7aa-48d9-a3d0-8c24e7ba1cc2&semesterId=491",
+  "keys": "[]",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/course/api/schoolYear/listSchoolYear",
+  "pages": [
+   "行为基础设置"
+  ],
+  "query": "schoolId=1",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/course/api/selectBySchoolIdAllSemester",
+  "pages": [
+   "日程/校历"
+  ],
+  "query": "schoolId=1",
+  "keys": "[{current,eduGroupCompanyId,ename,endTime,id,name,officialSemesterName,schoolId,schoolYearEname,schoolYearId,schoolYearName,semesterEndTime,semesterStartTime,startTime}]",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/course/api/semesterWeekDetailList",
+  "pages": [
+   "日程/校历"
+  ],
+  "query": "schoolId=1&semesterId=491&stage=3",
+  "keys": "[{eduGroupCompanyId,endDate,endTime,frequency,id,schoolId,schoolYearId,semesterId,stage,startDate,startTime,weekNumber}]",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/evaluation/api/get/growthAimFeedback",
+  "pages": [
+   "公共详情页",
+   "学生详情页",
+   "目标"
+  ],
+  "query": "growthAimId=925&studentId=100000000001",
+  "keys": "null",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/evaluation/api/get/growthAimList",
+  "pages": [
+   "公共详情页",
+   "学生详情页",
+   "目标"
+  ],
+  "query": "growthAimId=925&studentId=100000000001",
+  "keys": "{studentAimEditStatus,growthSettingListResponse,canSubmit}",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/evaluation/api/get/studentInfo",
+  "pages": [
+   "公共详情页",
+   "学生详情页",
+   "目标"
+  ],
+  "query": "semesterId=491&studentId=100000000001",
+  "keys": "{studentUserId,studentNo,studentName,studentEName,userId,name,ename,userUUId,headPortrait,growthAimBeginDate,tutorHeadPortrait,teacherName,teacherCnName,teacherEnName,summaryTeacherId,summaryTeacherName,summaryTeacherCnName,summaryTeacherEnName}",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/evaluation/api/growthAim/aimList",
+  "pages": [
+   "公共详情页",
+   "学生详情页",
+   "目标"
+  ],
+  "query": "studentId=100000000001&growthAimId=925",
+  "keys": "[]",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/evaluation/api/growthAim/allSemester",
+  "pages": [
+   "学生详情页",
+   "目标"
+  ],
+  "query": "studentId=100000000001",
+  "keys": "[{id,schoolYearId,name,ename,semesterId,semesterName,officialSemesterName,semesterAliasName,semesterEnName,semesterAliasEnName,ifCurrentSemester,stageList,growthAimId}]",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/evaluation/api/growthAim/grade",
+  "pages": [
+   "学生详情页",
+   "目标"
+  ],
+  "query": "",
+  "keys": "[{gradeId,grade,gradeName,gradeEname,groupInfoList}]",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/evaluation/api/growthAim/selectFile",
+  "pages": [
+   "公共详情页",
+   "学生详情页",
+   "目标"
+  ],
+  "query": "growthAimId=925&studentId=100000000001",
+  "keys": "[]",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "/evaluation/api/schoolYear/semester",
+  "pages": [
+   "公共详情页",
+   "学生详情页",
+   "目标"
+  ],
+  "query": "planType=1&studentId=100000000001",
+  "keys": "[{id,name,ename,semesterResponseList}]",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "POST",
+  "path": "/message/api/messageCenter/v2/page",
+  "pages": [
+   "init",
+   "消息通知",
+   "消息通知首页",
+   "课堂2.0",
+   "课堂内 点 退出课堂",
+   "错题集"
+  ],
+  "query": "",
+  "keys": "{pageSize,pageNum,total,data}",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "POST",
+  "path": "https://task.yungu.org/api/achievement/result_wall",
+  "pages": [
+   "记录/成长记录"
+  ],
+  "query": "",
+  "keys": "{pageSize,pageNum,total,data}",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "https://task.yungu.org/api/analytics",
+  "pages": [
+   "我的选课"
+  ],
+  "query": "moduleName=%E6%95%99%E5%8A%A1%E5%B9%B3%E5%8F%B0&submoduleName=%E9%80%89%E8%AF%BE%E5%B9%B3%E5%8F%B0&functionName=&pageName=%E9%80%89%E8%AF%BE%E7%94%B3%E6%8A%A5&buttonName=&clientType=1",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "https://task.yungu.org/api/appValueConfig",
+  "pages": [
+   "init",
+   "我的选课"
+  ],
+  "query": "key=pcParentStudentConfig",
+  "keys": "{schoolIds,layoutSwitch,userIds}",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "https://task.yungu.org/api/capture/findTreeView",
+  "pages": [
+   "记录/成长记录"
+  ],
+  "query": "indicatorName=",
+  "keys": "[{id,name,description,remark,level,enable,treeViewResponseModels}]",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "https://task.yungu.org/api/capture/getTypeWork",
+  "pages": [
+   "记录/成长记录"
+  ],
+  "query": "",
+  "keys": "[{typeWorkParentId,typeOfWorkId,typeWorkName,markTypeOfWork,typeWorkEname,label}]",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "https://task.yungu.org/api/capture/selectAllRegularLabel",
+  "pages": [
+   "记录/成长记录"
+  ],
+  "query": "",
+  "keys": "[{id,createUser,createIdentity,indicatorId,labelName,labelEnName,deleted,remark,createTime,modifyTime,regularCount,eduGroupCompanyId,schoolId}]",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "https://task.yungu.org/api/currentIdentity",
+  "pages": [
+   "我的选课"
+  ],
+  "query": "",
+  "keys": "{name,enName,avatar,userId,identify,identifies,currentIdentity,childrenInfoList,currentChildId,currentChildName,identityShowName,studentNo,phoneNumber,sex,email,grade}",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "https://task.yungu.org/api/currentUser",
+  "pages": [
+   "init",
+   "我的选课"
+  ],
+  "query": "",
+  "keys": "{name,enName,avatar,userId,identify,identifies,currentIdentity,childrenInfoList,currentChildId,currentChildName,identityShowName,studentNo,phoneNumber,sex,email,grade,stage,reviewExamAnalysisPower,classEvaluationIsPower,reviewAllScoreCorrectionPower,showRevisePaper,showUnifiedExam}",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "https://task.yungu.org/api/export/achievement/result/whiteList",
+  "pages": [
+   "记录/成长记录"
+  ],
+  "query": "",
+  "keys": "boolean",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "https://task.yungu.org/api/get/openLessonList",
+  "pages": [
+   "记录/成长记录"
+  ],
+  "query": "queryType=&stage=&subjectId=&semesterId=491&limit=20&pageNo=1",
+  "keys": "{data,total}",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "https://task.yungu.org/api/getLearningOverviewConfig",
+  "pages": [
+   "综合评价/学业进展"
+  ],
+  "query": "stage=4&identityType=2&studentUserId=100000000001&semesterId=491",
+  "keys": "[{code,name,ename,stage,enable,identityType,type,sort,courseEstimatedScoreList,externalEvaluationCriteriaList,sourceType}]",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "https://task.yungu.org/api/growthRecord/semesterList",
+  "pages": [
+   "记录/成长记录"
+  ],
+  "query": "",
+  "keys": "[]",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "https://task.yungu.org/api/listCourseAndScoreBySemId",
+  "pages": [
+   "综合评价/学业进展"
+  ],
+  "query": "studentUserId=100000000001&semesterId=491",
+  "keys": "[{courseId,courseName,score,scoreColor,scoreLevel,bScore,ifLevel,ifScore}]",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "https://task.yungu.org/api/listLearningOverview",
+  "pages": [
+   "综合评价/学生行为"
+  ],
+  "query": "semesterId=491&identityType=2&studentUserId=100000000001",
+  "keys": "[{courseId,courseName,semesterId,semesterName,status,difficultyFactor,attendanceRate,taskSubmissionRate,punctualitySubmissionRate,courseScore,radarMapScore,totalScore,courseScoreLevel,color,mark,studyHabit,studyHabitColor,credit,maximumCourseScore,courseAverage,minimumCourseScore,gradeRank}]",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "https://task.yungu.org/api/listYearAndSemester",
+  "pages": [
+   "init"
+  ],
+  "query": "",
+  "keys": "[{id,yearId,schName,schEname,semId,semName,semEname,semesterType,ifCurrentSemester,ifHistorySemester,eduGroupCompanyId,schoolId,startTime,endTime}]",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "https://task.yungu.org/api/messageCenter/count",
+  "pages": [
+   "init",
+   "我的选课"
+  ],
+  "query": "",
+  "keys": "{totalRead,unreadTotal}",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "https://task.yungu.org/api/openLesson/listLessonOpenClassification",
+  "pages": [
+   "记录/成长记录"
+  ],
+  "query": "",
+  "keys": "[{type,name,ename,sort}]",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "https://task.yungu.org/api/openLesson/options",
+  "pages": [
+   "记录/成长记录"
+  ],
+  "query": "",
+  "keys": "{subjectInfo,stageInfo,semesterInfo}",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "https://task.yungu.org/api/preview_file",
+  "pages": [
+   "记录/成长记录"
+  ],
+  "query": "id=11110163",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "https://task.yungu.org/api/schoolYear",
+  "pages": [
+   "记录/成长记录"
+  ],
+  "query": "",
+  "keys": "[{schoolYearId,schoolYear,schoolYearName,schoolYearEnglishName,ifCurrentSchoolYear,semesterList,current}]",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "https://task.yungu.org/api/taskRateSettings/resolve",
+  "pages": [
+   "综合评价/学业进展"
+  ],
+  "query": "studentId=100000000001",
+  "keys": "{stage,taskSubmissionRate,punctualitySubmissionRate,teacherConfirmRate}",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "https://task.yungu.org/api/user/relation/acl",
+  "pages": [
+   "记录/成长记录"
+  ],
+  "query": "",
+  "keys": "{observe:evaluate:template:config,observe:analysis:admin:stage:permission,publish:quality:lesson,observe:evaluate:analysis:export,observe:evaluate:public:course:config,observe:evaluate:teacher:analysis}",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "https://task.yungu.org/api/user/relation/checkPublishDiagnosticLessonPermission",
+  "pages": [
+   "记录/成长记录"
+  ],
+  "query": "",
+  "keys": "boolean",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "https://task.yungu.org/api/user/relation/lessonSchoolConfig",
+  "pages": [
+   "记录/成长记录"
+  ],
+  "query": "",
+  "keys": "{subjectScope,subjectIds,developmentalNameEn,promptEn,developmentalNameCn,promptCn,diagnosticNameEn,diagnosticNameCn,enabled,defaultPublicCourseMode}",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "https://task.yungu.org/calendar/api/behaviorRecord/aiAssistant/enabled",
+  "pages": [
+   "init"
+  ],
+  "query": "",
+  "keys": "boolean",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "https://task.yungu.org/calendar/api/behaviorRecord/getUserSubject",
+  "pages": [
+   "init"
+  ],
+  "query": "stage=4",
+  "keys": "[{id,name,enName,code,status,disable,sortNo,remark,eduGroupCompanyId,schoolId,relatedcCoursesNumber,keyWord,pageSize,pageNum,color,icon,stageIds,stageIdsString,ratioCalculate,chapterEnable,knowledgeEnable,teachingMaterial}]",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "https://task.yungu.org/calendar/api/behaviorRecord/listSubjectByStage",
+  "pages": [
+   "综合评价/学业进展"
+  ],
+  "query": "stage=4",
+  "keys": "[{id,name,enName,code,status,disable,sortNo,remark,eduGroupCompanyId,schoolId,relatedcCoursesNumber,keyWord,pageSize,pageNum,color,icon,stageIds,stageIdsString,ratioCalculate,chapterEnable,knowledgeEnable,teachingMaterial}]",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "https://task.yungu.org/calendar/api/behaviorSku/listSkuExchange",
+  "pages": [
+   "综合评价/学业进展"
+  ],
+  "query": "exchangeUserId=100000000001&status=&pageSize=999&pageNum=1&needBalance=true",
+  "keys": "{count,cost,balance,pageNum,pageSize,total,recordList}",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "POST",
+  "path": "https://task.yungu.org/calendar/api/exchange/count",
+  "pages": [
+   "综合评价/学业进展"
+  ],
+  "query": "",
+  "keys": "{studentId,studentName,groupId,groupName,chiefTutorId,chiefTutorName,revokeCount,recordConfigScore,recordConfigSubjectScore}",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "https://task.yungu.org/calendar/api/newBehaviorRecord/behavior/calculation/list",
+  "pages": [
+   "综合评价/学业进展"
+  ],
+  "query": "stage=4",
+  "keys": "[]",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "https://task.yungu.org/calendar/api/newBehaviorRecord/behavior/grade",
+  "pages": [
+   "init"
+  ],
+  "query": "",
+  "keys": "[{stage,stageName,stageEnName,behaviorManagement,gradeList,groupList}]",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "https://task.yungu.org/calendar/api/newBehaviorRecord/behavior/permission",
+  "pages": [
+   "init"
+  ],
+  "query": "stage=4",
+  "keys": "{stage,behavior}",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "https://task.yungu.org/calendar/api/newBehaviorRecord/checkConfigPermission",
+  "pages": [
+   "init"
+  ],
+  "query": "",
+  "keys": "boolean",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "https://task.yungu.org/calendar/api/newBehaviorRecord/checkStageConfigPermission",
+  "pages": [
+   "init"
+  ],
+  "query": "stage=4",
+  "keys": "{behaviorManagement,punishment,showReviewEntry,showStudentRecordApproval,showCarbonCopy,studentScoreList,studentReportViewMyTutor,descRow,showCreator,defaultHierarchyView,warningManagement,canSeeManualWarningButton,detailScoreMode,behaviorSelectMode,collegeBaseScore,readScope,writeScope,selectBehaviorConfigMode,showCol",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "POST",
+  "path": "https://task.yungu.org/calendar/api/newBehaviorRecord/earlyWarning/student/analysis",
+  "pages": [
+   "综合评价/学业进展"
+  ],
+  "query": "",
+  "keys": "{overview,levelDistribution,revokeCompare,revokeTrendChart,topWarnings}",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "https://task.yungu.org/calendar/api/newBehaviorRecord/listBehavior",
+  "pages": [
+   "init"
+  ],
+  "query": "module=3&stage=4",
+  "keys": "[]",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "https://task.yungu.org/calendar/api/newBehaviorRecord/listBehaviorAllUseType",
+  "pages": [
+   "综合评价/学业进展"
+  ],
+  "query": "stage=4&filterEvaluator=false&includeRecordUsedBehavior=true&reportType=student&stuId=100000000001&gradeId=&startDay=2026-10-01&endDay=2026-10-31&scopeType=semester&semesterId=491",
+  "keys": "[{id,key,name,enName,usageEntryCode,stageList,type,score,level,sort,usageType,mergeCalculation,baseScore,includeCalculation,scoreType,gradeIdList,icon,parentId,desc,enDesc,createTime,needConfirm}]",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "https://task.yungu.org/calendar/api/newBehaviorRecord/listBehaviorTree",
+  "pages": [
+   "综合评价/学业进展"
+  ],
+  "query": "module=3&stage=4",
+  "keys": "{header,data}",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "https://task.yungu.org/calendar/api/newBehaviorRecord/listStudentBadge",
+  "pages": [
+   "综合评价/学业进展"
+  ],
+  "query": "studentId=100000000001&startDay=2026-10-01&endDay=2026-10-31",
+  "keys": "{userId,userName,userEnName,avatar,unionId,groupId,groupName,groupEnName,unlockedQuantity,lockedQuantity,modelList}",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "POST",
+  "path": "https://task.yungu.org/calendar/api/newBehaviorRecord/write/group",
+  "pages": [
+   "init"
+  ],
+  "query": "",
+  "keys": "[{groupId,groupName,groupEnName,gradeId,gradeName,gradeEnName,stuGroupSort,myClass,chiefTutorClass}]",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "https://task.yungu.org/calendar/api/rank/getSchoolConfig",
+  "pages": [
+   "综合评价/学业进展"
+  ],
+  "query": "stage=4",
+  "keys": "{id,behaviorManagement,stage,module,studentBaseScore,studentRankScore,groupBaseScore,groupRankScore,collegeBaseScore,readScope,writeScope,selectBehaviorConfigMode,showCollegeReport,showDormReport,adminOperatePermissions,defaultAddPage,badgeSchoolConfig,skuSchoolConfig,scoreAlias,autoRecordConfig,studentScoreLimit,searc",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "POST",
+  "path": "https://task.yungu.org/calendar/api/statistics/allStu/behavior",
+  "pages": [
+   "综合评价/学业进展"
+  ],
+  "query": "",
+  "keys": "{pageSize,pageNum,total,data,dynamicFiltersSupported}",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "POST",
+  "path": "https://task.yungu.org/calendar/api/statistics/behaviorSummary/indicator/detail/batch",
+  "pages": [
+   "综合评价/学生行为"
+  ],
+  "query": "",
+  "keys": "{overall:755:0,overall:756:1,overall:757:2,overall:758:3,overall:759:4,overall:760:5}",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "POST",
+  "path": "https://task.yungu.org/calendar/api/statistics/distributionChartDetails/activeBehavior",
+  "pages": [
+   "综合评价/学业进展"
+  ],
+  "query": "",
+  "keys": "{behaviorBoardRankModel,behaviorRadarChartModel}",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "POST",
+  "path": "https://task.yungu.org/calendar/api/statistics/distributionChartDetails/radar",
+  "pages": [
+   "综合评价/学业进展"
+  ],
+  "query": "",
+  "keys": "{behaviorBoardRankModel,behaviorRadarChartModel}",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "https://task.yungu.org/calendar/api/statistics/getTime",
+  "pages": [
+   "综合评价/学业进展"
+  ],
+  "query": "queryType=0",
+  "keys": "{startTime,endTime}",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "https://task.yungu.org/calendar/api/statistics/stu/detail",
+  "pages": [
+   "综合评价/学业进展"
+  ],
+  "query": "queryType=2&startTime=2026-10-01&endTime=2026-10-31&stuId=100000000001",
+  "keys": "[{id,name,enName,unionId,avatar,groupNum,stuGroupName,stuGroupEnName,groupId,gradeId,sort,rank,lastRank,statisticsType,score,studentScoreModelList,earlyWarningCountDTO,baseScore,positiveScore,negativeScore,rewardScore,maxScore}]",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "https://task.yungu.org/calendar/api/statistics/stu/tutor",
+  "pages": [
+   "综合评价/学业进展"
+  ],
+  "query": "stuId=100000000001",
+  "keys": "[{id,name,enName,unionId,sort,score,stage}]",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "POST",
+  "path": "https://task.yungu.org/calendar/api/studentManagement/studentSearch",
+  "pages": [
+   "综合评价/学业进展"
+  ],
+  "query": "",
+  "keys": "[{unionId,userId,studentName,studentEnName,groupName,groupId,groupEnName,gradeId,gradeName,gradeEnName,stuNo,number,stage,stageName,stageEnName,avatar,studentFace,chiefTutorList,tutorList,room,enRoom,sex}]",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "https://task.yungu.org/evaluation/api/get/growthAimList",
+  "pages": [
+   "evaluation.yungu.org"
+  ],
+  "query": "growthAimId=925&studentId=100000000001",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "https://task.yungu.org/evaluation/api/get/studentInfo",
+  "pages": [
+   "evaluation.yungu.org"
+  ],
+  "query": "semesterId=491&studentId=100000000001",
+  "keys": "",
+  "status": ""
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "https://task.yungu.org/evaluation/api/growthAim/allSemester",
+  "pages": [
+   "目标详情"
+  ],
+  "query": "",
+  "keys": "[{id,schoolYearId,name,ename,semesterId,semesterName,officialSemesterName,semesterAliasName,semesterEnName,semesterAliasEnName,ifCurrentSemester,stageList,growthAimId}]",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "https://task.yungu.org/evaluation/api/growthAim/grade",
+  "pages": [
+   "目标详情"
+  ],
+  "query": "",
+  "keys": "[{gradeId,grade,gradeName,gradeEname,groupInfoList}]",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "https://task.yungu.org/evaluation/api/ifShowLearningOverview",
+  "pages": [
+   "综合评价/学业进展"
+  ],
+  "query": "studentUserId=100000000001&semesterId=491&identityType=2",
+  "keys": "number",
+  "status": "True"
+ },
+ {
+  "domain": "task.yungu.org",
+  "method": "GET",
+  "path": "https://task.yungu.org/evaluation/api/schoolYear/semester",
+  "pages": [
+   "目标详情"
+  ],
+  "query": "planType=1&studentId=100000000001",
+  "keys": "[{id,name,ename,semesterResponseList}]",
+  "status": "True"
+ }
+]
